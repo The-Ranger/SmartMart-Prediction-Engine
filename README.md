@@ -1,6 +1,6 @@
-# SmartMart Prediction Engine
+# BigMart Sales Estimator
 
-Front-end for the SmartMart Prediction Engine by AI Experts Extreme (AIEE), built with Streamlit.
+Streamlit front end for the BigMart sales estimator. Four pages follow the design in `stitch_bigmart_sales_estimator`: Home, Explore, Predict, and Model.
 
 ## Requirements
 

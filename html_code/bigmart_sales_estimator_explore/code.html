@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary": "#3525cd", "outline-variant": "#c7c4d8", "outline": "#777587", "surface-bright": "#faf8ff", "secondary-container": "#6cf8bb", "surface-container": "#eaedff", "on-primary": "#ffffff", "surface-container-lowest": "#ffffff", "secondary-fixed-dim": "#4edea3", "surface-container-low": "#f2f3ff", "on-secondary-container": "#00714d", "error-container": "#ffdad6", "inverse-on-surface": "#eef0ff", "secondary": "#006c49", "on-secondary": "#ffffff", "surface-dim": "#d2d9f4", "on-primary-fixed": "#0f0069", "on-secondary-fixed-variant": "#005236", "secondary-fixed": "#6ffbbe", "surface-container-high": "#e2e7ff", "primary-fixed-dim": "#c3c0ff", "inverse-surface": "#283044", "tertiary": "#95002b", "on-error-container": "#93000a", "tertiary-fixed-dim": "#ffb2b7", "surface-tint": "#4d44e3", "on-background": "#131b2e", "on-tertiary-fixed-variant": "#92002a", "on-secondary-fixed": "#002113", "surface-container-highest": "#dae2fd", "on-surface": "#131b2e", "on-error": "#ffffff", "primary-fixed": "#e2dfff", "on-primary-fixed-variant": "#3323cc", "on-primary-container": "#dad7ff", "on-tertiary-container": "#ffd0d2", "on-tertiary-fixed": "#40000d", "primary-container": "#4f46e5", "on-surface-variant": "#464555", "on-tertiary": "#ffffff", "error": "#ba1a1a", "tertiary-container": "#bf0f3c", "inverse-primary": "#c3c0ff", "tertiary-fixed": "#ffdadb", "background": "#faf8ff", "surface-variant": "#dae2fd", "surface": "#faf8ff" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-xs": "0.25rem", "space-xl": "2rem", "gutter-lg": "1.5rem", "space-md": "0.75rem", "margin-lg": "2rem", "space-lg": "1.25rem", "gutter": "1rem", "space-sm": "0.5rem", "margin": "1.5rem" }, "fontFamily": { "body-sm": [ "Inter" ], "headline-lg": [ "Plus Jakarta Sans" ], "label-md": [ "Inter" ], "headline-sm": [ "Plus Jakarta Sans" ], "headline-md": [ "Plus Jakarta Sans" ], "label-sm": [ "Inter" ], "headline-xl-mobile": [ "Plus Jakarta Sans" ], "headline-xl": [ "Plus Jakarta Sans" ], "body-md": [ "Inter" ], "code-tabular": [ "Inter" ], "body-lg": [ "Inter" ], "metric-display": [ "Inter" ] }, "fontSize": { "body-sm": [ "12px", { "lineHeight": "16px", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-lg": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "label-md": [ "13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" } ], "headline-sm": [ "16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "headline-md": [ "20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "label-sm": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" } ], "headline-xl-mobile": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "headline-xl": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "700" } ], "body-md": [ "14px", { "lineHeight": "20px", "letterSpacing": "-0.006em", "fontWeight": "400" } ], "code-tabular": [ "13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "500" } ], "body-lg": [ "16px", { "lineHeight": "24px", "letterSpacing": "-0.011em", "fontWeight": "400" } ], "metric-display": [ "32px", { "lineHeight": "38px", "letterSpacing": "-0.03em", "fontWeight": "600" } ] } } } };</script></head><body class="bg-background text-on-surface min-h-screen flex flex-col font-body-md text-body-md"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full max-w-7xl mx-auto px-margin-lg flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><img alt="BigMart Estimator Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VlVcX6Qk24jLVUSZzVZdFkd7cbSHTKmNpJbJ3eHOA_wsUY49AyM7fC4TGFod2TCksENjkHT5rnhmhyyIpWyoCC5yPhC3xesTEBkwiMK4dKEqOssjm1irErigauMInDye_31iBKrokSUCoBhoNdDVnAATpJlcQ-uSU8dwguVdzReM5wIewZw_H_xn4YNlmiX3w6zfErvYDaWjPKGBHFes1PZEZrTJMpmPvy7wngw7z1bp2osixSXxgjLn4"/><span class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight whitespace-nowrap">BigMart Sales Estimator</span></div><div class="hidden sm:flex items-center gap-space-xs px-space-sm py-space-xs rounded-xl bg-surface-container-low text-on-surface-variant font-code-tabular text-code-tabular"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span><span>train.csv • 8,523 rows</span></div></div><nav class="hidden md:flex items-center gap-space-xs p-space-xs rounded-xl bg-surface-container-low" data-active-classes="bg-surface-container-high text-primary font-label-md text-label-md rounded-xl"><a class="px-space-md py-space-xs rounded-xl text-on-surface-variant font-label-md text-label-md transition-colors hover:bg-surface-container-high hover:text-on-surface" data-path="home" href="#">Home</a><a aria-current="page" class="px-space-md py-space-xs transition-colors bg-surface-container-high text-primary font-label-md text-label-md rounded-xl" data-path="explore" href="#">Explore</a><a class="px-space-md py-space-xs rounded-xl text-on-surface-variant font-label-md text-label-md transition-colors hover:bg-surface-container-high hover:text-on-surface" data-path="predict" href="#">Predict</a><a class="px-space-md py-space-xs rounded-xl text-on-surface-variant font-label-md text-label-md transition-colors hover:bg-surface-container-high hover:text-on-surface" data-path="model" href="#">Model</a></nav><div class="flex items-center gap-space-md"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full flex-1 pt-16"><div class="max-w-7xl mx-auto px-margin-lg py-margin-lg"><div class="flex flex-col w-full">
+<!-- PAGE HEADER & CONTEXT OVERLAY -->
+<div class="relative w-full mb-space-xl overflow-hidden rounded-xl bg-surface-container-low p-space-xl shadow-sm">
+<div class="absolute -right-20 -bottom-20 w-96 h-96 rounded-full bg-primary/5 blur-3xl pointer-events-none"></div>
+<div class="absolute -left-12 -top-12 w-64 h-64 rounded-full bg-secondary/5 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-space-lg">
+<div class="max-w-3xl">
+<div class="flex items-center gap-space-xs text-primary font-label-sm text-label-sm uppercase tracking-wider mb-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+<span>Exploratory Data Analysis</span>
+<span class="text-outline-variant">•</span>
+<span class="text-on-surface-variant">train.csv (8,523 observations)</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface font-bold tracking-tight">What the training data shows</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-space-xs">
+          Exploratory data analysis of 8,523 items across 10 retail outlets from train.csv.
+        </p>
+</div>
+<!-- Quick Summary Pills -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">database</span>
+<span class="font-code-tabular text-code-tabular text-on-surface font-semibold">12 Features</span>
+</div>
+<div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container-lowest shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">verified</span>
+<span class="font-code-tabular text-code-tabular text-on-surface font-semibold">Cleaned Baseline</span>
+</div>
+<div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container-high text-on-surface-variant">
+<span class="font-label-sm text-label-sm">Target: Item_Outlet_Sales</span>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 1: SALES SHAPE (DISTRIBUTION) -->
+<section class="w-full mb-space-xl">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="flex items-center justify-center w-6 h-6 rounded-md bg-primary text-on-primary font-code-tabular text-label-sm font-bold">01</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Sales Shape (Distribution)</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider hidden sm:inline-block">Target Variable Profile</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<!-- Stat Strip Callouts -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-md mb-space-lg">
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Mean Target</span>
+<div class="flex items-baseline gap-space-xs mt-space-xs">
+<span class="font-metric-display text-metric-display font-bold text-on-surface font-code-tabular">~$2,181</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">avg</span>
+</div>
+<div class="mt-space-xs">
+<span class="inline-flex items-center gap-space-xs text-[11px] font-semibold text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Center of mass
+            </span>
+</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Median Target</span>
+<div class="flex items-baseline gap-space-xs mt-space-xs">
+<span class="font-metric-display text-metric-display font-bold text-on-surface font-code-tabular">~$1,794</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">50th %</span>
+</div>
+<div class="mt-space-xs">
+<span class="inline-flex items-center gap-space-xs text-[11px] font-semibold text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Skew delta -$387
+            </span>
+</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Minimum</span>
+<div class="flex items-baseline gap-space-xs mt-space-xs">
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface font-code-tabular">$33.29</span>
+</div>
+<div class="mt-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Low-velocity grocery item</span>
+</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Maximum</span>
+<div class="flex items-baseline gap-space-xs mt-space-xs">
+<span class="font-headline-lg text-headline-lg font-bold text-tertiary font-code-tabular">$13,086.96</span>
+</div>
+<div class="mt-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">High-tier Supermarket 3 outlier</span>
+</div>
+</div>
+</div>
+<!-- Histogram Graphic -->
+<div class="w-full bg-surface-container-low rounded-lg p-space-md pt-space-lg">
+<div class="flex items-center justify-between mb-space-sm px-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Frequency Histogram: Item_Outlet_Sales</span>
+<span class="px-space-xs py-0.5 rounded text-[11px] font-code-tabular font-medium bg-primary/10 text-primary">26 Bins ($500 width)</span>
+</div>
+<div class="flex items-center gap-space-md font-label-sm text-label-sm text-on-surface-variant">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-sm bg-primary"></span>
+<span>Observed Freq</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-0.5 bg-tertiary"></span>
+<span>Median ($1,794)</span>
+</div>
+</div>
+</div>
+<!-- Rendered Histogram SVG Chart -->
+<div class="relative w-full h-64 sm:h-72">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 960 260">
+<!-- Subtle guide lines -->
+<line class="text-surface-dim" stroke="currentColor" stroke-width="1" x1="40" x2="940" y1="210" y2="210"></line>
+<line class="text-surface-dim" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" x1="40" x2="940" y1="160" y2="160"></line>
+<line class="text-surface-dim" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" x1="40" x2="940" y1="110" y2="110"></line>
+<line class="text-surface-dim" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" x1="40" x2="940" y1="60" y2="60"></line>
+<!-- Y-Axis labels -->
+<text class="fill-outline font-code-tabular text-[10px]" text-anchor="end" x="32" y="214">0</text>
+<text class="fill-outline font-code-tabular text-[10px]" text-anchor="end" x="32" y="164">400</text>
+<text class="fill-outline font-code-tabular text-[10px]" text-anchor="end" x="32" y="114">800</text>
+<text class="fill-outline font-code-tabular text-[10px]" text-anchor="end" x="32" y="64">1200</text>
+<!-- Histogram Bars (heavily right-skewed peaking at 1500-2200) -->
+<!-- Bin 0: $0-500 -->
+<rect class="fill-primary/60 hover:fill-primary transition-colors cursor-pointer" height="58" rx="2" width="28" x="48" y="152"></rect>
+<!-- Bin 1: $500-1000 -->
+<rect class="fill-primary/75 hover:fill-primary transition-colors cursor-pointer" height="124" rx="2" width="28" x="82" y="86"></rect>
+<!-- Bin 2: $1000-1500 -->
+<rect class="fill-primary/85 hover:fill-primary transition-colors cursor-pointer" height="158" rx="2" width="28" x="116" y="52"></rect>
+<!-- Bin 3: $1500-2000 (PEAK) -->
+<rect class="fill-primary hover:fill-primary-container transition-colors cursor-pointer" height="172" rx="2" width="28" x="150" y="38"></rect>
+<!-- Bin 4: $2000-2500 (HIGH) -->
+<rect class="fill-primary hover:fill-primary-container transition-colors cursor-pointer" height="166" rx="2" width="28" x="184" y="44"></rect>
+<!-- Bin 5: $2500-3000 -->
+<rect class="fill-primary/90 hover:fill-primary transition-colors cursor-pointer" height="136" rx="2" width="28" x="218" y="74"></rect>
+<!-- Bin 6: $3000-3500 -->
+<rect class="fill-primary/85 hover:fill-primary transition-colors cursor-pointer" height="108" rx="2" width="28" x="252" y="102"></rect>
+<!-- Bin 7: $3500-4000 -->
+<rect class="fill-primary/80 hover:fill-primary transition-colors cursor-pointer" height="84" rx="2" width="28" x="286" y="126"></rect>
+<!-- Bin 8: $4000-4500 -->
+<rect class="fill-primary/75 hover:fill-primary transition-colors cursor-pointer" height="64" rx="2" width="28" x="320" y="146"></rect>
+<!-- Bin 9: $4500-5000 -->
+<rect class="fill-primary/70 hover:fill-primary transition-colors cursor-pointer" height="48" rx="2" width="28" x="354" y="162"></rect>
+<!-- Bin 10: $5000-5500 -->
+<rect class="fill-primary/65 hover:fill-primary transition-colors cursor-pointer" height="38" rx="2" width="28" x="388" y="172"></rect>
+<!-- Bin 11: $5500-6000 -->
+<rect class="fill-primary/60 hover:fill-primary transition-colors cursor-pointer" height="30" rx="2" width="28" x="422" y="180"></rect>
+<!-- Bin 12: $6000-6500 -->
+<rect class="fill-primary/55 hover:fill-primary transition-colors cursor-pointer" height="24" rx="2" width="28" x="456" y="186"></rect>
+<!-- Bin 13: $6500-7000 -->
+<rect class="fill-primary/50 hover:fill-primary transition-colors cursor-pointer" height="20" rx="2" width="28" x="490" y="190"></rect>
+<!-- Bin 14: $7000-7500 -->
+<rect class="fill-primary/45 hover:fill-primary transition-colors cursor-pointer" height="16" rx="2" width="28" x="524" y="194"></rect>
+<!-- Bin 15: $7500-8000 -->
+<rect class="fill-primary/40 hover:fill-primary transition-colors cursor-pointer" height="13" rx="2" width="28" x="558" y="197"></rect>
+<!-- Bin 16: $8000-8500 -->
+<rect class="fill-primary/35 hover:fill-primary transition-colors cursor-pointer" height="11" rx="2" width="28" x="592" y="199"></rect>
+<!-- Bin 17: $8500-9000 -->
+<rect class="fill-primary/30 hover:fill-primary transition-colors cursor-pointer" height="9" rx="2" width="28" x="626" y="201"></rect>
+<!-- Bin 18: $9000-9500 -->
+<rect class="fill-primary/25 hover:fill-primary transition-colors cursor-pointer" height="7" rx="2" width="28" x="660" y="203"></rect>
+<!-- Bin 19: $9500-10000 -->
+<rect class="fill-primary/20 hover:fill-primary transition-colors cursor-pointer" height="6" rx="2" width="28" x="694" y="204"></rect>
+<!-- Bin 20: $10000-10500 -->
+<rect class="fill-primary/20 hover:fill-primary transition-colors cursor-pointer" height="5" rx="2" width="28" x="728" y="205"></rect>
+<!-- Bin 21: $10500-11000 -->
+<rect class="fill-primary/20 hover:fill-primary transition-colors cursor-pointer" height="4" rx="2" width="28" x="762" y="206"></rect>
+<!-- Bin 22: $11000-11500 -->
+<rect class="fill-primary/15 hover:fill-primary transition-colors cursor-pointer" height="3" rx="2" width="28" x="796" y="207"></rect>
+<!-- Bin 23: $11500-12000 -->
+<rect class="fill-primary/15 hover:fill-primary transition-colors cursor-pointer" height="3" rx="2" width="28" x="830" y="207"></rect>
+<!-- Bin 24: $12000-12500 -->
+<rect class="fill-primary/10 hover:fill-primary transition-colors cursor-pointer" height="2" rx="2" width="28" x="864" y="208"></rect>
+<!-- Bin 25: $12500-13000 -->
+<rect class="fill-primary/10 hover:fill-primary transition-colors cursor-pointer" height="2" rx="2" width="28" x="898" y="208"></rect>
+<!-- Skew Line indicator -->
+<line class="text-tertiary" stroke="currentColor" stroke-dasharray="4 2" stroke-width="2" x1="168" x2="168" y1="20" y2="215"></line>
+<polygon class="fill-tertiary" points="168,16 163,24 173,24"></polygon>
+<text class="fill-tertiary font-code-tabular text-[11px] font-semibold" x="175" y="28">Median $1,794</text>
+<line class="text-primary-container" stroke="currentColor" stroke-dasharray="2 2" stroke-width="1.5" x1="195" x2="195" y1="32" y2="215"></line>
+<text class="fill-primary-container font-code-tabular text-[11px] font-semibold" x="202" y="40">Mean $2,181</text>
+<!-- X-Axis Labels -->
+<text class="fill-outline font-code-tabular text-[11px]" x="48" y="228">$0</text>
+<text class="fill-outline font-code-tabular text-[11px]" x="184" y="228">$2,000</text>
+<text class="fill-outline font-code-tabular text-[11px]" x="320" y="228">$4,000</text>
+<text class="fill-outline font-code-tabular text-[11px]" x="456" y="228">$6,000</text>
+<text class="fill-outline font-code-tabular text-[11px]" x="592" y="228">$8,000</text>
+<text class="fill-outline font-code-tabular text-[11px]" x="728" y="228">$10,000</text>
+<text class="fill-outline font-code-tabular text-[11px]" x="898" y="228">$13,000</text>
+</svg>
+</div>
+<!-- Density overlay banner / insight note -->
+<div class="mt-space-md p-space-md rounded-lg bg-surface-container-highest/60 flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">insights</span>
+<p class="font-body-md text-body-md text-on-surface">
+<span class="font-semibold text-primary">Distribution Insight:</span> Mean about $2,181, median about $1,794, with a long right tail extending to about $13,000. Moderate positive skewness typical of retail item volume. Logarithmic transformation or robust loss functions provide superior regression convergence.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: WHAT LINES UP WITH SALES (TWO-COLUMN) -->
+<section class="w-full mb-space-xl">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="flex items-center justify-center w-6 h-6 rounded-md bg-primary text-on-primary font-code-tabular text-label-sm font-bold">02</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">What Lines Up With Sales</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider hidden sm:inline-block">Primary Correlations</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- LEFT CARD: Scatter Plot Item_MRP vs Item_Outlet_Sales -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between mb-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase font-semibold">Continuous Linear Driver</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Item_MRP vs Item_Outlet_Sales</h3>
+</div>
+<div class="px-space-sm py-space-xs rounded bg-surface-container text-primary font-code-tabular text-code-tabular font-bold">
+              r = +0.57
+            </div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+            Strong linear relationship characterized by four distinct price tier bands ($31–69, $78–136, $143–203, $214–266).
+          </p>
+<!-- Scatter Plot Canvas Visualization -->
+<div class="relative w-full h-64 bg-surface-container-low rounded-lg p-space-sm overflow-hidden">
+<!-- Discrete Price Band shaded columns -->
+<div class="absolute inset-y-8 left-[14%] w-[12%] bg-primary/5 rounded pointer-events-none"></div>
+<div class="absolute inset-y-8 left-[32%] w-[15%] bg-primary/5 rounded pointer-events-none"></div>
+<div class="absolute inset-y-8 left-[54%] w-[16%] bg-primary/5 rounded pointer-events-none"></div>
+<div class="absolute inset-y-8 left-[77%] w-[16%] bg-primary/5 rounded pointer-events-none"></div>
+<svg class="w-full h-full" viewbox="0 0 500 240">
+<!-- Grid lines -->
+<line class="text-surface-dim" stroke="currentColor" stroke-width="1" x1="30" x2="480" y1="210" y2="210"></line>
+<line class="text-surface-dim" stroke="currentColor" stroke-dasharray="2 2" stroke-width="0.5" x1="30" x2="480" y1="160" y2="160"></line>
+<line class="text-surface-dim" stroke="currentColor" stroke-dasharray="2 2" stroke-width="0.5" x1="30" x2="480" y1="110" y2="110"></line>
+<line class="text-surface-dim" stroke="currentColor" stroke-dasharray="2 2" stroke-width="0.5" x1="30" x2="480" y1="60" y2="60"></line>
+<!-- Axes indicators -->
+<text class="fill-outline font-code-tabular text-[9px]" text-anchor="end" x="25" y="214">$0</text>
+<text class="fill-outline font-code-tabular text-[9px]" text-anchor="end" x="25" y="164">$4k</text>
+<text class="fill-outline font-code-tabular text-[9px]" text-anchor="end" x="25" y="114">$8k</text>
+<text class="fill-outline font-code-tabular text-[9px]" text-anchor="end" x="25" y="64">$12k</text>
+<!-- Scatter regression line -->
+<line class="text-primary" stroke="currentColor" stroke-width="2" x1="50" x2="470" y1="195" y2="70"></line>
+<!-- Band 1 dots (MRP ~50) -->
+<circle class="fill-primary/60" cx="70" cy="195" r="2.5"></circle><circle class="fill-primary/70" cx="78" cy="190" r="2.5"></circle>
+<circle class="fill-primary/80" cx="85" cy="180" r="2.5"></circle><circle class="fill-primary/60" cx="92" cy="198" r="2.5"></circle>
+<circle class="fill-primary/90" cx="98" cy="170" r="2.5"></circle><circle class="fill-primary/50" cx="104" cy="188" r="2.5"></circle>
+<circle class="fill-primary/75" cx="110" cy="162" r="2.5"></circle><circle class="fill-primary/60" cx="88" cy="202" r="2.5"></circle>
+<!-- Band 2 dots (MRP ~100) -->
+<circle class="fill-primary/60" cx="160" cy="180" r="2.5"></circle><circle class="fill-primary/80" cx="170" cy="165" r="2.5"></circle>
+<circle class="fill-primary/90" cx="178" cy="150" r="2.5"></circle><circle class="fill-primary/65" cx="185" cy="172" r="2.5"></circle>
+<circle class="fill-primary/75" cx="192" cy="140" r="2.5"></circle><circle class="fill-primary/70" cx="205" cy="155" r="2.5"></circle>
+<circle class="fill-primary/90" cx="215" cy="130" r="2.5"></circle><circle class="fill-primary/50" cx="225" cy="168" r="2.5"></circle>
+<circle class="fill-primary/60" cx="198" cy="185" r="2.5"></circle><circle class="fill-primary/80" cx="210" cy="120" r="2.5"></circle>
+<!-- Band 3 dots (MRP ~180) -->
+<circle class="fill-primary/70" cx="270" cy="155" r="2.5"></circle><circle class="fill-primary/85" cx="280" cy="130" r="2.5"></circle>
+<circle class="fill-primary/90" cx="290" cy="115" r="2.5"></circle><circle class="fill-primary/60" cx="300" cy="145" r="2.5"></circle>
+<circle class="fill-primary/95" cx="310" cy="98" r="2.5"></circle><circle class="fill-primary/80" cx="320" cy="125" r="2.5"></circle>
+<circle class="fill-primary/90" cx="330" cy="85" r="2.5"></circle><circle class="fill-primary/60" cx="340" cy="140" r="2.5"></circle>
+<circle class="fill-primary/50" cx="315" cy="160" r="2.5"></circle><circle class="fill-primary/85" cx="295" cy="105" r="2.5"></circle>
+<!-- Band 4 dots (MRP ~250) -->
+<circle class="fill-primary/75" cx="385" cy="125" r="2.5"></circle><circle class="fill-primary/90" cx="400" cy="95" r="2.5"></circle>
+<circle class="fill-primary/95" cx="410" cy="80" r="2.5"></circle><circle class="fill-primary" cx="420" cy="65" r="2.5"></circle>
+<circle class="fill-primary/80" cx="430" cy="90" r="2.5"></circle><circle class="fill-tertiary" cx="440" cy="55" r="2.5"></circle>
+<circle class="fill-primary/70" cx="450" cy="110" r="2.5"></circle><circle class="fill-primary/90" cx="460" cy="72" r="2.5"></circle>
+<circle class="fill-primary/55" cx="425" cy="135" r="2.5"></circle><circle class="fill-tertiary" cx="465" cy="45" r="2.5"></circle>
+<!-- X-Axis Price Markers -->
+<text class="fill-outline font-code-tabular text-[9px]" x="90" y="225">$50</text>
+<text class="fill-outline font-code-tabular text-[9px]" x="195" y="225">$100</text>
+<text class="fill-outline font-code-tabular text-[9px]" x="310" y="225">$180</text>
+<text class="fill-outline font-code-tabular text-[9px]" x="430" y="225">$250</text>
+</svg>
+</div>
+</div>
+<div class="mt-space-md p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Correlation: +0.57. Distinct pricing bands visible across four MRP clusters.</span>
+<span class="material-symbols-outlined text-primary text-[18px]">trending_up</span>
+</div>
+</div>
+<!-- RIGHT CARD: Bar Chart Average Sales by Outlet_Type -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between mb-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Store Format Impact</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Average Sales by Outlet_Type</h3>
+</div>
+<div class="px-space-sm py-space-xs rounded bg-secondary/10 text-secondary font-label-sm text-label-sm font-semibold">
+              Strongest categorical predictor
+            </div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+            Supermarket Type3 generates over 10x higher average turnover per item compared to standalone Grocery Stores.
+          </p>
+<!-- Horizontal Bar Chart -->
+<div class="flex flex-col gap-space-md pt-space-xs">
+<!-- Type 3 -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Supermarket Type3</span>
+<span class="px-space-xs py-0.5 rounded text-[10px] bg-secondary-container text-on-secondary-container font-semibold">Highest (OUT027)</span>
+</div>
+<span class="font-code-tabular text-code-tabular font-bold text-on-surface">~$3,694</span>
+</div>
+<div class="w-full bg-surface-container-low rounded-full h-5 overflow-hidden">
+<div class="bg-secondary h-full rounded-full flex items-center justify-end pr-2 text-on-secondary text-[10px] font-code-tabular font-bold" style="width: 100%;">
+                  100%
+                </div>
+</div>
+</div>
+<!-- Type 1 -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Supermarket Type1</span>
+<span class="text-body-sm text-on-surface-variant font-code-tabular">(6 Outlets)</span>
+</div>
+<span class="font-code-tabular text-code-tabular font-bold text-on-surface">~$2,299</span>
+</div>
+<div class="w-full bg-surface-container-low rounded-full h-5 overflow-hidden">
+<div class="bg-primary h-full rounded-full flex items-center justify-end pr-2 text-on-primary text-[10px] font-code-tabular font-bold" style="width: 62.2%;">
+                  62.2%
+                </div>
+</div>
+</div>
+<!-- Type 2 -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Supermarket Type2</span>
+<span class="text-body-sm text-on-surface-variant font-code-tabular">(OUT018)</span>
+</div>
+<span class="font-code-tabular text-code-tabular font-bold text-on-surface">~$1,995</span>
+</div>
+<div class="w-full bg-surface-container-low rounded-full h-5 overflow-hidden">
+<div class="bg-primary/80 h-full rounded-full flex items-center justify-end pr-2 text-on-primary text-[10px] font-code-tabular font-bold" style="width: 54.0%;">
+                  54.0%
+                </div>
+</div>
+</div>
+<!-- Grocery Store -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Grocery Store</span>
+<span class="px-space-xs py-0.5 rounded text-[10px] bg-tertiary-fixed text-on-tertiary-fixed font-semibold">Lowest (OUT010, OUT019)</span>
+</div>
+<span class="font-code-tabular text-code-tabular font-bold text-tertiary">~$340</span>
+</div>
+<div class="w-full bg-surface-container-low rounded-full h-5 overflow-hidden">
+<div class="bg-tertiary h-full rounded-full flex items-center justify-end pr-2 text-on-tertiary text-[10px] font-code-tabular font-bold" style="width: 9.2%;">
+                  9.2%
+                </div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-md p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Store format accounts for high variance; grocery outlets lack refrigeration and basket depth.</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">store</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: CATEGORIES (TWO-COLUMN COMPARISON) -->
+<section class="w-full mb-space-xl">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="flex items-center justify-center w-6 h-6 rounded-md bg-primary text-on-primary font-code-tabular text-label-sm font-bold">03</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Category Breakdown</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider hidden sm:inline-block">Volume vs SKU Efficiency</span>
+</div>
+<!-- Educational Banner -->
+<div class="p-space-md rounded-xl bg-surface-container mb-space-md flex items-start gap-space-sm shadow-sm">
+<span class="material-symbols-outlined text-primary text-[22px] mt-0.5">info</span>
+<p class="font-body-md text-body-md text-on-surface">
+<span class="font-semibold text-primary">Key Structural Distinction:</span> Totals strongly favor categories with higher row counts (e.g. Fruits &amp; Snacks have 1,200+ items); average sales reveal baseline performance for an individual typical SKU.
+      </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- LEFT CARD: Total Sales by Item_Type -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Macro Aggregate</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Total Sales by Item_Type</h3>
+</div>
+<span class="px-space-sm py-space-xs rounded bg-surface-container-low text-on-surface font-code-tabular text-label-sm">Top 8 SKU Sets</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+          Aggregate dollar volume dominated by high inventory frequency categories.
+        </p>
+<!-- Ranked Table / Bar combo -->
+<div class="space-y-space-sm">
+<div class="p-space-xs rounded bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="font-code-tabular text-body-sm font-bold text-primary w-5">01</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold truncate">Fruits and Vegetables</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-24 sm:w-32 bg-surface-container rounded-full h-2 hidden sm:block">
+<div class="bg-primary h-2 rounded-full" style="width: 100%;"></div>
+</div>
+<span class="font-code-tabular text-code-tabular font-bold text-on-surface text-right w-16">$2.82M</span>
+</div>
+</div>
+<div class="p-space-xs rounded bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="font-code-tabular text-body-sm font-bold text-primary w-5">02</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold truncate">Snack Foods</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-24 sm:w-32 bg-surface-container rounded-full h-2 hidden sm:block">
+<div class="bg-primary h-2 rounded-full" style="width: 96.8%;"></div>
+</div>
+<span class="font-code-tabular text-code-tabular font-bold text-on-surface text-right w-16">$2.73M</span>
+</div>
+</div>
+<div class="p-space-xs rounded bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="font-code-tabular text-body-sm font-bold text-primary w-5">03</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold truncate">Household</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-24 sm:w-32 bg-surface-container rounded-full h-2 hidden sm:block">
+<div class="bg-primary h-2 rounded-full" style="width: 73.0%;"></div>
+</div>
+<span class="font-code-tabular text-code-tabular font-bold text-on-surface text-right w-16">$2.06M</span>
+</div>
+</div>
+<div class="p-space-xs rounded bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="font-code-tabular text-body-sm font-bold text-primary w-5">04</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold truncate">Frozen Foods</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-24 sm:w-32 bg-surface-container rounded-full h-2 hidden sm:block">
+<div class="bg-primary h-2 rounded-full" style="width: 64.9%;"></div>
+</div>
+<span class="font-code-tabular text-code-tabular font-bold text-on-surface text-right w-16">$1.83M</span>
+</div>
+</div>
+<div class="p-space-xs rounded bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="font-code-tabular text-body-sm font-bold text-primary w-5">05</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold truncate">Dairy</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-24 sm:w-32 bg-surface-container rounded-full h-2 hidden sm:block">
+<div class="bg-primary h-2 rounded-full" style="width: 53.9%;"></div>
+</div>
+<span class="font-code-tabular text-code-tabular font-bold text-on-surface text-right w-16">$1.52M</span>
+</div>
+</div>
+<div class="p-space-xs rounded bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="font-code-tabular text-body-sm font-bold text-on-surface-variant w-5">06</span>
+<span class="font-body-md text-body-md text-on-surface truncate">Canned</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-24 sm:w-32 bg-surface-container rounded-full h-2 hidden sm:block">
+<div class="bg-primary/70 h-2 rounded-full" style="width: 51.0%;"></div>
+</div>
+<span class="font-code-tabular text-code-tabular text-on-surface text-right w-16">$1.44M</span>
+</div>
+</div>
+<div class="p-space-xs rounded bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="font-code-tabular text-body-sm font-bold text-on-surface-variant w-5">07</span>
+<span class="font-body-md text-body-md text-on-surface truncate">Baking Goods</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-24 sm:w-32 bg-surface-container rounded-full h-2 hidden sm:block">
+<div class="bg-primary/70 h-2 rounded-full" style="width: 44.7%;"></div>
+</div>
+<span class="font-code-tabular text-code-tabular text-on-surface text-right w-16">$1.26M</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT CARD: Average Sales by Item_Type -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">SKU Level Unit Economics</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Average Sales by Item_Type</h3>
+</div>
+<span class="px-space-sm py-space-xs rounded bg-secondary/10 text-secondary font-code-tabular text-label-sm">Per-Product Mean</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+          Starchy Foods and Seafood lead SKU monetization despite modest aggregate counts.
+        </p>
+<!-- Ranked Table / Bar combo -->
+<div class="space-y-space-sm">
+<div class="p-space-xs rounded bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="font-code-tabular text-body-sm font-bold text-secondary w-5">01</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold truncate">Starchy Foods</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-24 sm:w-32 bg-surface-container rounded-full h-2 hidden sm:block">
+<div class="bg-secondary h-2 rounded-full" style="width: 100%;"></div>
+</div>
+<span class="font-code-tabular text-code-tabular font-bold text-on-surface text-right w-16">$2,374</span>
+</div>
+</div>
+<div class="p-space-xs rounded bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="font-code-tabular text-body-sm font-bold text-secondary w-5">02</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold truncate">Seafood</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-24 sm:w-32 bg-surface-container rounded-full h-2 hidden sm:block">
+<div class="bg-secondary h-2 rounded-full" style="width: 98.0%;"></div>
+</div>
+<span class="font-code-tabular text-code-tabular font-bold text-on-surface text-right w-16">$2,326</span>
+</div>
+</div>
+<div class="p-space-xs rounded bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="font-code-tabular text-body-sm font-bold text-secondary w-5">03</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold truncate">Fruits and Vegetables</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-24 sm:w-32 bg-surface-container rounded-full h-2 hidden sm:block">
+<div class="bg-secondary h-2 rounded-full" style="width: 96.4%;"></div>
+</div>
+<span class="font-code-tabular text-code-tabular font-bold text-on-surface text-right w-16">$2,289</span>
+</div>
+</div>
+<div class="p-space-xs rounded bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="font-code-tabular text-body-sm font-bold text-secondary w-5">04</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold truncate">Snack Foods</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-24 sm:w-32 bg-surface-container rounded-full h-2 hidden sm:block">
+<div class="bg-secondary h-2 rounded-full" style="width: 95.9%;"></div>
+</div>
+<span class="font-code-tabular text-code-tabular font-bold text-on-surface text-right w-16">$2,277</span>
+</div>
+</div>
+<div class="p-space-xs rounded bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="font-code-tabular text-body-sm font-bold text-secondary w-5">05</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold truncate">Household</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-24 sm:w-32 bg-surface-container rounded-full h-2 hidden sm:block">
+<div class="bg-secondary h-2 rounded-full" style="width: 95.0%;"></div>
+</div>
+<span class="font-code-tabular text-code-tabular font-bold text-on-surface text-right w-16">$2,256</span>
+</div>
+</div>
+<div class="p-space-xs rounded bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="font-code-tabular text-body-sm font-bold text-on-surface-variant w-5">06</span>
+<span class="font-body-md text-body-md text-on-surface truncate">Dairy</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-24 sm:w-32 bg-surface-container rounded-full h-2 hidden sm:block">
+<div class="bg-secondary/70 h-2 rounded-full" style="width: 94.0%;"></div>
+</div>
+<span class="font-code-tabular text-code-tabular text-on-surface text-right w-16">$2,233</span>
+</div>
+</div>
+<div class="p-space-xs rounded bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="font-code-tabular text-body-sm font-bold text-on-surface-variant w-5">07</span>
+<span class="font-body-md text-body-md text-on-surface truncate">Canned</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="w-24 sm:w-32 bg-surface-container rounded-full h-2 hidden sm:block">
+<div class="bg-secondary/70 h-2 rounded-full" style="width: 93.7%;"></div>
+</div>
+<span class="font-code-tabular text-code-tabular text-on-surface text-right w-16">$2,225</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4: DATA QUALITY & MISSINGNESS -->
+<section class="w-full">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="flex items-center justify-center w-6 h-6 rounded-md bg-primary text-on-primary font-code-tabular text-label-sm font-bold">04</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Data Quality &amp; Missingness</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider hidden sm:inline-block">Sanity &amp; Pipeline Remediation</span>
+</div>
+<!-- 3 Alert Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg mb-space-md">
+<!-- Item_Weight -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-code-tabular text-label-sm font-bold text-primary">FEATURE: Item_Weight</span>
+<span class="px-space-xs py-0.5 rounded text-[11px] font-semibold bg-tertiary-fixed text-on-tertiary-fixed">17.2% Missing</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg font-bold text-on-surface font-code-tabular">1,463 missing</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+            Null values arise because specific outlet inventory dumps skipped gram weights.
+          </p>
+</div>
+<div class="mt-space-md pt-space-sm bg-surface-container-low rounded-lg p-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Remediation:</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Handled via Item_Identifier 1-to-1 lookup mapping</span>
+</div>
+</div>
+<!-- Outlet_Size -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-code-tabular text-label-sm font-bold text-primary">FEATURE: Outlet_Size</span>
+<span class="px-space-xs py-0.5 rounded text-[11px] font-semibold bg-tertiary-fixed text-on-tertiary-fixed">28.3% Missing</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg font-bold text-on-surface font-code-tabular">2,410 missing</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+            Systematic omission concentrated entirely in OUT010, OUT017, and OUT045.
+          </p>
+</div>
+<div class="mt-space-md pt-space-sm bg-surface-container-low rounded-lg p-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Remediation:</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Maintained as distinct categorical 'Missing' tier</span>
+</div>
+</div>
+<!-- Item_Visibility -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-code-tabular text-label-sm font-bold text-primary">FEATURE: Item_Visibility</span>
+<span class="px-space-xs py-0.5 rounded text-[11px] font-semibold bg-tertiary-fixed text-on-tertiary-fixed">6.2% Degenerate</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg font-bold text-on-surface font-code-tabular">526 zero values</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+            Physically impossible for stocked retail items to occupy 0.00% display frontage.
+          </p>
+</div>
+<div class="mt-space-md pt-space-sm bg-surface-container-low rounded-lg p-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Remediation:</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Imputed using mean item-level visibility</span>
+</div>
+</div>
+</div>
+<!-- Structural Insight Callout -->
+<div class="p-space-lg rounded-xl bg-surface-container-low shadow-sm flex items-start gap-space-md">
+<div class="p-space-xs rounded-lg bg-primary text-on-primary">
+<span class="material-symbols-outlined text-[24px]">troubleshoot</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface">Structural Non-Random Missingness</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+          Structural pattern note: Weight and size gaps belong systematically to whole outlet profiles rather than random unrecorded items, indicating reporting protocols rather than missing data at random (MCAR). The training pipeline leverages these deterministic patterns during pre-processing without corrupting true coefficient slopes.
+        </p>
+</div>
+</div>
+</section>
+</div></div></main><footer class="w-full bg-surface-container-lowest shadow-[0_-1px_8px_rgba(0,0,0,0.02)] mt-auto"><div class="max-w-7xl mx-auto px-margin-lg py-space-lg flex flex-col md:flex-row items-center justify-between gap-space-sm text-center md:text-left"><p class="font-body-sm text-body-sm text-on-surface-variant">Linear regression on 8,523 training rows. Target is sales in dollars.</p><div class="flex items-center gap-space-md font-label-sm text-label-sm text-on-surface-variant"><span class="text-primary font-semibold">BigMart Retail Intelligence</span><span class="text-outline-variant">•</span><span class="font-code-tabular text-code-tabular">Target: Item_Outlet_Sales</span></div></div></footer></body></html>

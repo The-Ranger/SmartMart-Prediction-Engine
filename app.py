@@ -1,17 +1,23 @@
 import streamlit as st
 
+from ui.chrome import render_footer, render_header
+from ui.theme import inject_theme
+
 st.set_page_config(
-    page_title="SmartMart Prediction Engine",
-    page_icon="🌐",
+    page_title="BigMart Sales Estimator",
+    page_icon="◈",
     layout="wide",
+    initial_sidebar_state="collapsed",
 )
 
-st.title("SmartMart Prediction Engine")
-st.caption("Front-end built with Streamlit")
+inject_theme()
 
-st.markdown(
-    """
-    Welcome to the SmartMart Prediction Engine by AI Experts Extreme (AIEE).
-    """
-)
+home = st.Page("views/home.py", title="Home", default=True)
+explore = st.Page("views/explore.py", title="Explore", url_path="explore")
+predict = st.Page("views/predict.py", title="Predict", url_path="predict")
+model = st.Page("views/model.py", title="Model", url_path="model")
 
+current = st.navigation([home, explore, predict, model], position="hidden")
+render_header()
+current.run()
+render_footer()

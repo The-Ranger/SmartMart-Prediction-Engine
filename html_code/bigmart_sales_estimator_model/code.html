@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "primary": "#3525cd", "outline-variant": "#c7c4d8", "outline": "#777587", "surface-bright": "#faf8ff", "secondary-container": "#6cf8bb", "surface-container": "#eaedff", "on-primary": "#ffffff", "surface-container-lowest": "#ffffff", "secondary-fixed-dim": "#4edea3", "surface-container-low": "#f2f3ff", "on-secondary-container": "#00714d", "error-container": "#ffdad6", "inverse-on-surface": "#eef0ff", "secondary": "#006c49", "on-secondary": "#ffffff", "surface-dim": "#d2d9f4", "on-primary-fixed": "#0f0069", "on-secondary-fixed-variant": "#005236", "secondary-fixed": "#6ffbbe", "surface-container-high": "#e2e7ff", "primary-fixed-dim": "#c3c0ff", "inverse-surface": "#283044", "tertiary": "#95002b", "on-error-container": "#93000a", "tertiary-fixed-dim": "#ffb2b7", "surface-tint": "#4d44e3", "on-background": "#131b2e", "on-tertiary-fixed-variant": "#92002a", "on-secondary-fixed": "#002113", "surface-container-highest": "#dae2fd", "on-surface": "#131b2e", "on-error": "#ffffff", "primary-fixed": "#e2dfff", "on-primary-fixed-variant": "#3323cc", "on-primary-container": "#dad7ff", "on-tertiary-container": "#ffd0d2", "on-tertiary-fixed": "#40000d", "primary-container": "#4f46e5", "on-surface-variant": "#464555", "on-tertiary": "#ffffff", "error": "#ba1a1a", "tertiary-container": "#bf0f3c", "inverse-primary": "#c3c0ff", "tertiary-fixed": "#ffdadb", "background": "#faf8ff", "surface-variant": "#dae2fd", "surface": "#faf8ff" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-xs": "0.25rem", "space-xl": "2rem", "gutter-lg": "1.5rem", "space-md": "0.75rem", "margin-lg": "2rem", "space-lg": "1.25rem", "gutter": "1rem", "space-sm": "0.5rem", "margin": "1.5rem" }, "fontFamily": { "body-sm": [ "Inter" ], "headline-lg": [ "Plus Jakarta Sans" ], "label-md": [ "Inter" ], "headline-sm": [ "Plus Jakarta Sans" ], "headline-md": [ "Plus Jakarta Sans" ], "label-sm": [ "Inter" ], "headline-xl-mobile": [ "Plus Jakarta Sans" ], "headline-xl": [ "Plus Jakarta Sans" ], "body-md": [ "Inter" ], "code-tabular": [ "Inter" ], "body-lg": [ "Inter" ], "metric-display": [ "Inter" ] }, "fontSize": { "body-sm": [ "12px", { "lineHeight": "16px", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-lg": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "label-md": [ "13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" } ], "headline-sm": [ "16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "headline-md": [ "20px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "label-sm": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" } ], "headline-xl-mobile": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "headline-xl": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "700" } ], "body-md": [ "14px", { "lineHeight": "20px", "letterSpacing": "-0.006em", "fontWeight": "400" } ], "code-tabular": [ "13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "500" } ], "body-lg": [ "16px", { "lineHeight": "24px", "letterSpacing": "-0.011em", "fontWeight": "400" } ], "metric-display": [ "32px", { "lineHeight": "38px", "letterSpacing": "-0.03em", "fontWeight": "600" } ] } } } };</script></head><body class="bg-background text-on-surface min-h-screen flex flex-col font-body-md text-body-md"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full max-w-7xl mx-auto px-margin-lg flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><img alt="BigMart Estimator Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VlVcX6Qk24jLVUSZzVZdFkd7cbSHTKmNpJbJ3eHOA_wsUY49AyM7fC4TGFod2TCksENjkHT5rnhmhyyIpWyoCC5yPhC3xesTEBkwiMK4dKEqOssjm1irErigauMInDye_31iBKrokSUCoBhoNdDVnAATpJlcQ-uSU8dwguVdzReM5wIewZw_H_xn4YNlmiX3w6zfErvYDaWjPKGBHFes1PZEZrTJMpmPvy7wngw7z1bp2osixSXxgjLn4"/><span class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight whitespace-nowrap">BigMart Sales Estimator</span></div><div class="hidden sm:flex items-center gap-space-xs px-space-sm py-space-xs rounded-xl bg-surface-container-low text-on-surface-variant font-code-tabular text-code-tabular"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span><span>train.csv • 8,523 rows</span></div></div><nav class="hidden md:flex items-center gap-space-xs p-space-xs rounded-xl bg-surface-container-low" data-active-classes="bg-surface-container-high text-primary font-label-md text-label-md rounded-xl"><a class="px-space-md py-space-xs rounded-xl text-on-surface-variant font-label-md text-label-md transition-colors hover:bg-surface-container-high hover:text-on-surface" data-path="home" href="#">Home</a><a class="px-space-md py-space-xs rounded-xl text-on-surface-variant font-label-md text-label-md transition-colors hover:bg-surface-container-high hover:text-on-surface" data-path="explore" href="#">Explore</a><a class="px-space-md py-space-xs rounded-xl text-on-surface-variant font-label-md text-label-md transition-colors hover:bg-surface-container-high hover:text-on-surface" data-path="predict" href="#">Predict</a><a aria-current="page" class="px-space-md py-space-xs transition-colors bg-surface-container-high text-primary font-label-md text-label-md rounded-xl" data-path="model" href="#">Model</a></nav><div class="flex items-center gap-space-md"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full flex-1 pt-16"><div class="max-w-7xl mx-auto px-margin-lg py-margin-lg"><div class="flex flex-col w-full">
+<div class="relative w-full overflow-hidden rounded-xl bg-surface-container-low p-space-xl shadow-sm mb-space-xl">
+<div class="absolute -right-16 -top-16 w-80 h-80 rounded-full bg-primary/5 blur-3xl pointer-events-none"></div>
+<div class="absolute right-32 -bottom-20 w-64 h-64 rounded-full bg-secondary-container/20 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-space-lg">
+<div class="max-w-3xl space-y-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+            Production Model Spec v2.4
+          </span>
+<span class="font-code-tabular text-code-tabular text-on-surface-variant text-body-sm">Updated 14 mins ago</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface font-bold tracking-tight">About the model</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Architecture, performance metrics, feature importances, and preprocessing pipeline for the BigMart sales regression estimator.</p>
+</div>
+<div class="flex items-center gap-space-sm self-start md:self-auto">
+<div class="px-space-md py-space-sm rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">verified</span>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase">Validation Status</div>
+<div class="font-code-tabular text-code-tabular text-on-surface font-semibold">Test Passed (Holdout 20%)</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section class="mb-space-xl">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">01 // FOUNDATION</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Setup &amp; Specifications</h2>
+</div>
+<span class="font-code-tabular text-code-tabular text-body-sm text-on-surface-variant">OLS Formulation &amp; Covariates</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div class="space-y-space-md">
+<div class="flex items-center justify-between pb-space-sm border-b-0">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Core Estimator Parameters</span>
+<span class="font-code-tabular text-code-tabular text-on-surface-variant">scikit-learn linear_model</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md pt-space-xs">
+<div class="p-space-md rounded-xl bg-surface-container-low space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Algorithm</span>
+<div class="font-headline-sm text-headline-sm text-on-surface font-semibold flex items-center gap-2">
+                Linear Regression
+                <span class="text-body-sm text-on-surface-variant font-normal">(OLS)</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Closed-form ordinary least squares solution with L2 stability checks.</p>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Training Dataset</span>
+<div class="font-headline-sm text-headline-sm text-on-surface font-semibold">8,523 Records</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Source: <code class="font-code-tabular text-primary">train.csv</code> (80/20 train-test split, random seed 42).</p>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Target Variable</span>
+<div class="font-headline-sm text-headline-sm text-on-surface font-semibold text-primary">Item_Outlet_Sales</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Continuous sales in USD ($) across individual outlet establishments.</p>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Loss Minimization</span>
+<div class="font-headline-sm text-headline-sm text-on-surface font-semibold">Residual Sum Squares</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Standardized covariate scaling: StandardScaler on continuous inputs.</p>
+</div>
+</div>
+</div>
+<div class="mt-space-lg pt-space-md bg-surface-container-low/60 rounded-xl p-space-md">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant block mb-space-sm">Active Features Included in Matrix (9)</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-space-sm py-1 rounded-lg bg-surface-container-lowest text-on-surface font-code-tabular text-code-tabular shadow-sm">Weight</span>
+<span class="px-space-sm py-1 rounded-lg bg-surface-container-lowest text-on-surface font-code-tabular text-code-tabular shadow-sm">Fat Content</span>
+<span class="px-space-sm py-1 rounded-lg bg-surface-container-lowest text-on-surface font-code-tabular text-code-tabular shadow-sm">Visibility</span>
+<span class="px-space-sm py-1 rounded-lg bg-surface-container-lowest text-on-surface font-code-tabular text-code-tabular shadow-sm">Item Type</span>
+<span class="px-space-sm py-1 rounded-lg bg-primary-container text-on-primary font-code-tabular text-code-tabular font-semibold shadow-sm">MRP (Primary)</span>
+<span class="px-space-sm py-1 rounded-lg bg-surface-container-lowest text-on-surface font-code-tabular text-code-tabular shadow-sm">Outlet Size</span>
+<span class="px-space-sm py-1 rounded-lg bg-surface-container-lowest text-on-surface font-code-tabular text-code-tabular shadow-sm">Location Tier</span>
+<span class="px-space-sm py-1 rounded-lg bg-surface-container-lowest text-on-surface font-code-tabular text-code-tabular shadow-sm">Outlet Type</span>
+<span class="px-space-sm py-1 rounded-lg bg-surface-container-lowest text-on-surface font-code-tabular text-code-tabular shadow-sm">Year Opened (Age)</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-sm">
+<span class="font-label-sm text-label-sm uppercase text-tertiary font-bold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">block</span>
+              Excluded Identifiers &amp; Rationale
+            </span>
+<span class="px-space-sm py-0.5 rounded bg-error-container text-on-error-container font-label-sm text-label-sm">High Cardinality</span>
+</div>
+<div class="mt-space-md space-y-space-md">
+<div class="p-space-md rounded-xl bg-surface-container-low">
+<div class="flex items-center justify-between mb-1">
+<span class="font-code-tabular text-code-tabular font-bold text-on-surface">Item_Identifier</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-code-tabular">1,559 Unique Keys</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Direct inclusion of specific SKU strings creates 1,500+ sparse dummy columns, inducing severe overfitting and zero generalization when scoring novel SKUs introduced post-training.
+              </p>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low">
+<div class="flex items-center justify-between mb-1">
+<span class="font-code-tabular text-code-tabular font-bold text-on-surface">Outlet_Identifier</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-code-tabular">10 Specific Stores</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Removed to prevent store-level identity memorization. The model must learn universal store characteristics (tier, size, typology) rather than static historic outlet biases.
+              </p>
+</div>
+</div>
+</div>
+<div class="mt-space-lg p-space-md rounded-xl bg-surface-container-high/60 flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">psychology_alt</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            By dropping raw keys, inference latency drops to &lt;2ms while allowing zero-shot prediction on completely new prospective storefront openings.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<section class="mb-space-xl">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">02 // DIAGNOSTICS</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Fit Quality &amp; Error Distribution</h2>
+</div>
+<span class="font-code-tabular text-code-tabular text-body-sm text-on-surface-variant">Held-out Test Slice (N = 1,705)</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg mb-gutter-lg">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Coefficient of Determination</span>
+<span class="px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> Strong Baseline
+            </span>
+</div>
+<div class="font-metric-display text-metric-display font-bold text-on-surface tracking-tight mt-space-sm">
+            0.563
+          </div>
+<div class="font-label-md text-label-md text-primary font-medium">56.3% Variance Explained</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-md pt-space-sm bg-surface-container-low/50 -mx-space-lg -mb-space-lg p-space-md">
+          Robust benchmark for retail sales modeling without consumer foot-traffic, seasonal weather, or SKU promotion histories.
+        </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Mean Absolute Error (MAE)</span>
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">
+              Linear Metric
+            </span>
+</div>
+<div class="font-metric-display text-metric-display font-bold text-on-surface tracking-tight mt-space-sm">
+            $764.20
+          </div>
+<div class="font-label-md text-label-md text-on-surface font-medium">Average Expected Deviation</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-md pt-space-sm bg-surface-container-low/50 -mx-space-lg -mb-space-lg p-space-md">
+          Predictions are expected to drift by ~$764 on average across baseline inventory items, keeping pricing estimates commercially viable.
+        </p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm relative overflow-hidden flex flex-col justify-between">
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Root Mean Squared Error (RMSE)</span>
+<span class="px-space-sm py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">
+              Outlier Heavy
+            </span>
+</div>
+<div class="font-metric-display text-metric-display font-bold text-on-surface tracking-tight mt-space-sm">
+            $1,082.45
+          </div>
+<div class="font-label-md text-label-md text-tertiary font-medium">Upper-Bracket Penalty</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-md pt-space-sm bg-surface-container-low/50 -mx-space-lg -mb-space-lg p-space-md">
+          Larger spread relative to MAE illustrates that high-velocity sales outliers (&gt;$6,000) produce quadratically penalized residuals.
+        </p>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-md">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Actual Sales vs. Predicted Sales</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Held-out test slice evaluation (1,705 samples)</p>
+</div>
+<div class="flex items-center gap-space-md font-label-sm text-label-sm">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-full bg-primary/70"></span>
+            Test SKU Observations
+          </div>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-4 h-0.5 border-t border-dashed border-outline"></span>
+            Ideal Parity (y = x)
+          </div>
+</div>
+</div>
+<div class="relative w-full h-80 bg-surface-container-low/40 rounded-xl p-space-md overflow-hidden">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 800 300">
+<line stroke="#dae2fd" stroke-dasharray="2 2" stroke-width="1" x1="60" x2="760" y1="30" y2="30"></line>
+<line stroke="#dae2fd" stroke-dasharray="2 2" stroke-width="1" x1="60" x2="760" y1="90" y2="90"></line>
+<line stroke="#dae2fd" stroke-dasharray="2 2" stroke-width="1" x1="60" x2="760" y1="150" y2="150"></line>
+<line stroke="#dae2fd" stroke-dasharray="2 2" stroke-width="1" x1="60" x2="760" y1="210" y2="210"></line>
+<line stroke="#c7c4d8" stroke-width="1" x1="60" x2="760" y1="270" y2="270"></line>
+<line stroke="#c7c4d8" stroke-width="1" x1="60" x2="60" y1="30" y2="270"></line>
+<line stroke="#dae2fd" stroke-dasharray="2 2" stroke-width="1" x1="235" x2="235" y1="30" y2="270"></line>
+<line stroke="#dae2fd" stroke-dasharray="2 2" stroke-width="1" x1="410" x2="410" y1="30" y2="270"></line>
+<line stroke="#dae2fd" stroke-dasharray="2 2" stroke-width="1" x1="585" x2="585" y1="30" y2="270"></line>
+<line stroke="#dae2fd" stroke-dasharray="2 2" stroke-width="1" x1="760" x2="760" y1="30" y2="270"></line>
+<line stroke="#777587" stroke-dasharray="5 5" stroke-width="1.5" x1="60" x2="760" y1="270" y2="30"></line>
+<g fill="#3525cd" opacity="0.38">
+<circle cx="80" cy="255" r="3.2"></circle>
+<circle cx="95" cy="245" r="3"></circle>
+<circle cx="110" cy="252" r="3"></circle>
+<circle cx="120" cy="240" r="3"></circle>
+<circle cx="130" cy="235" r="3.5"></circle>
+<circle cx="145" cy="242" r="3"></circle>
+<circle cx="150" cy="225" r="3"></circle>
+<circle cx="160" cy="230" r="3"></circle>
+<circle cx="170" cy="215" r="3"></circle>
+<circle cx="180" cy="228" r="3"></circle>
+<circle cx="190" cy="220" r="3.5"></circle>
+<circle cx="205" cy="210" r="3"></circle>
+<circle cx="215" cy="218" r="3"></circle>
+<circle cx="220" cy="195" r="3"></circle>
+<circle cx="230" cy="205" r="3"></circle>
+<circle cx="240" cy="200" r="3.5"></circle>
+<circle cx="248" cy="190" r="3"></circle>
+<circle cx="255" cy="185" r="3"></circle>
+<circle cx="265" cy="198" r="3"></circle>
+<circle cx="270" cy="180" r="3"></circle>
+<circle cx="285" cy="175" r="3.5"></circle>
+<circle cx="295" cy="190" r="3"></circle>
+<circle cx="305" cy="170" r="3"></circle>
+<circle cx="315" cy="165" r="3"></circle>
+<circle cx="320" cy="180" r="3"></circle>
+<circle cx="330" cy="155" r="3.5"></circle>
+<circle cx="340" cy="160" r="3"></circle>
+<circle cx="350" cy="150" r="3"></circle>
+<circle cx="360" cy="170" r="3"></circle>
+<circle cx="370" cy="145" r="3"></circle>
+<circle cx="380" cy="138" r="3"></circle>
+<circle cx="390" cy="155" r="3.5"></circle>
+<circle cx="400" cy="130" r="3"></circle>
+<circle cx="410" cy="142" r="3"></circle>
+<circle cx="420" cy="125" r="3"></circle>
+<circle cx="430" cy="115" r="3"></circle>
+<circle cx="440" cy="135" r="3.5"></circle>
+<circle cx="450" cy="120" r="3"></circle>
+<circle cx="460" cy="145" r="3"></circle>
+<circle cx="470" cy="110" r="3"></circle>
+<circle cx="485" cy="130" r="3"></circle>
+<circle cx="495" cy="100" r="3.5"></circle>
+<circle cx="505" cy="120" r="3"></circle>
+<circle cx="515" cy="90" r="3"></circle>
+<circle cx="525" cy="110" r="3"></circle>
+<circle cx="535" cy="85" r="3"></circle>
+<circle cx="545" cy="130" r="3.5"></circle>
+<circle cx="555" cy="78" r="3"></circle>
+<circle cx="565" cy="115" r="3"></circle>
+<circle cx="575" cy="70" r="3"></circle>
+<circle cx="585" cy="135" r="3"></circle>
+<circle cx="600" cy="65" r="3.5"></circle>
+<circle cx="615" cy="145" r="3"></circle>
+<circle cx="630" cy="55" r="3"></circle>
+<circle cx="645" cy="120" r="3"></circle>
+<circle cx="660" cy="50" r="3"></circle>
+<circle cx="675" cy="160" r="3.5"></circle>
+<circle cx="690" cy="40" r="3"></circle>
+<circle cx="705" cy="110" r="3"></circle>
+<circle cx="720" cy="45" r="3"></circle>
+<circle cx="735" cy="170" r="3.5"></circle>
+<circle cx="750" cy="35" r="3"></circle>
+</g>
+</svg>
+<div class="absolute bottom-2 left-16 right-4 flex justify-between font-code-tabular text-[10px] text-on-surface-variant">
+<span>$0</span>
+<span>$2,000</span>
+<span>$4,000</span>
+<span>$6,000</span>
+<span>$8,000+</span>
+</div>
+<div class="absolute top-4 left-2 flex flex-col justify-between h-64 font-code-tabular text-[10px] text-on-surface-variant text-right pr-2">
+<span>$8k</span>
+<span>$6k</span>
+<span>$4k</span>
+<span>$2k</span>
+<span>$0</span>
+</div>
+</div>
+<div class="mt-space-md p-space-md rounded-xl bg-surface-container-low flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+<strong>Residual Inspection:</strong> Points near the diagonal line represent accurate predictions; the high-sales tail (&gt; $6,000) shows increased dispersion, typical of unmodeled holiday promotions, bulk institutional buying, or sudden viral consumer demand that isn't captured by baseline item attributes.
+        </p>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg mb-space-xl">
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col">
+<div class="flex items-center justify-between pb-space-sm">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">03 // INFLUENCE</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-semibold mt-1">What the model leans on</h2>
+</div>
+<span class="font-code-tabular text-code-tabular text-body-sm text-on-surface-variant">Standardized Beta (β)</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-lg">Standardized regression coefficients indicating direction and relative leverage on final dollar estimates.</p>
+<div class="space-y-space-md flex-1">
+<div class="space-y-1">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="font-code-tabular text-code-tabular font-semibold text-primary">Item_MRP</span>
+<span class="font-code-tabular text-code-tabular font-bold text-on-surface">+978.40</span>
+</div>
+<div class="w-full bg-surface-container-low rounded-full h-3 overflow-hidden flex">
+<div class="w-1/2"></div>
+<div class="w-1/2 flex">
+<div class="h-full bg-primary rounded-full transition-all duration-500 shadow-sm" style="width: 98%;"></div>
+</div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="font-code-tabular text-code-tabular text-on-surface">Outlet_Type_Supermarket_Type3</span>
+<span class="font-code-tabular text-code-tabular font-semibold text-on-surface">+612.20</span>
+</div>
+<div class="w-full bg-surface-container-low rounded-full h-2.5 overflow-hidden flex">
+<div class="w-1/2"></div>
+<div class="w-1/2 flex">
+<div class="h-full bg-primary/80 rounded-full" style="width: 61%;"></div>
+</div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="font-code-tabular text-code-tabular text-on-surface">Outlet_Type_Supermarket_Type1</span>
+<span class="font-code-tabular text-code-tabular font-semibold text-on-surface">+284.10</span>
+</div>
+<div class="w-full bg-surface-container-low rounded-full h-2.5 overflow-hidden flex">
+<div class="w-1/2"></div>
+<div class="w-1/2 flex">
+<div class="h-full bg-primary/60 rounded-full" style="width: 28%;"></div>
+</div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="font-code-tabular text-code-tabular text-on-surface">Outlet_Location_Tier_2</span>
+<span class="font-code-tabular text-code-tabular font-semibold text-on-surface">+36.50</span>
+</div>
+<div class="w-full bg-surface-container-low rounded-full h-2 overflow-hidden flex">
+<div class="w-1/2"></div>
+<div class="w-1/2 flex">
+<div class="h-full bg-secondary rounded-full" style="width: 6%;"></div>
+</div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="font-code-tabular text-code-tabular text-on-surface-variant">Item_Weight</span>
+<span class="font-code-tabular text-code-tabular text-on-surface-variant">+2.15</span>
+</div>
+<div class="w-full bg-surface-container-low rounded-full h-1.5 overflow-hidden flex">
+<div class="w-1/2"></div>
+<div class="w-1/2 flex">
+<div class="h-full bg-outline rounded-full" style="width: 1%;"></div>
+</div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="font-code-tabular text-code-tabular text-on-surface-variant">Outlet_Establishment_Year</span>
+<span class="font-code-tabular text-code-tabular text-on-surface-variant">-1.80</span>
+</div>
+<div class="w-full bg-surface-container-low rounded-full h-1.5 overflow-hidden flex">
+<div class="w-1/2 flex justify-end">
+<div class="h-full bg-outline rounded-full" style="width: 1%;"></div>
+</div>
+<div class="w-1/2"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="font-code-tabular text-code-tabular text-on-surface">Item_Visibility</span>
+<span class="font-code-tabular text-code-tabular font-semibold text-tertiary">-42.80</span>
+</div>
+<div class="w-full bg-surface-container-low rounded-full h-2 overflow-hidden flex">
+<div class="w-1/2 flex justify-end">
+<div class="h-full bg-tertiary/70 rounded-full" style="width: 8%;"></div>
+</div>
+<div class="w-1/2"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="font-code-tabular text-code-tabular font-semibold text-tertiary">Outlet_Type_Grocery_Store</span>
+<span class="font-code-tabular text-code-tabular font-bold text-tertiary">-834.60</span>
+</div>
+<div class="w-full bg-surface-container-low rounded-full h-3 overflow-hidden flex">
+<div class="w-1/2 flex justify-end">
+<div class="h-full bg-tertiary rounded-full shadow-sm" style="width: 84%;"></div>
+</div>
+<div class="w-1/2"></div>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>- Negative Drag (Grocery / Low Cap)</span>
+<span>Zero Neutral</span>
+<span>+ Positive Volume Lift (Supermarkets)</span>
+</div>
+</div>
+<div class="lg:col-span-5 flex flex-col justify-between space-y-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex-1">
+<div class="flex items-center gap-space-sm mb-space-md">
+<span class="material-symbols-outlined text-primary text-[24px]">insights</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Key Weighting Takeaways</h3>
+</div>
+<div class="space-y-space-md">
+<div class="p-space-md rounded-xl bg-surface-container-low space-y-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">Maximum Signal: MRP</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Item Maximum Retail Price (MRP) provides the overwhelming numeric thrust (+0.57 raw correlation with revenue). Every $1 increase in MRP directly multiplies baseline sales expectations.
+            </p>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low space-y-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">Format Bifurcation</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Outlet type clearly separates grocery stores (severe negative drag of -$834.60) from modern Type 3 Supermarkets (strong volume lift of +$612.20), reflecting sheer customer footfall variance.
+            </p>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low space-y-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">Inconsequential Covariates</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Item weight and opening year exhibit near-zero standardized coefficients (&lt; 3.0), confirming that package heft and store maturity don't materially steer sales performance in BigMart.
+            </p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[22px]">tune</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Standardized using Z-score scaling (μ = 0, σ = 1)</span>
+</div>
+<span class="font-code-tabular text-code-tabular text-body-sm text-primary font-bold">p &lt; 0.001</span>
+</div>
+</div>
+</div>
+<section>
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">04 // INGESTION PIPELINE</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Cleaning Before Training</h2>
+</div>
+<span class="font-code-tabular text-code-tabular text-body-sm text-on-surface-variant">4-Stage Preprocessing Pipeline</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="w-7 h-7 rounded-lg bg-surface-container-high text-primary font-code-tabular text-code-tabular font-bold flex items-center justify-center">01</span>
+<span class="font-label-sm text-label-sm px-space-sm py-0.5 rounded bg-surface-container-low text-on-surface-variant">Categorical</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-sm">Fat Content Normalization</h3>
+<div class="space-y-space-sm">
+<div class="p-space-xs rounded bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-tertiary font-bold block mb-0.5">PROBLEM DETECTED</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Inconsistent text entries across rows: <code class="font-code-tabular text-[11px] text-tertiary">"low fat"</code>, <code class="font-code-tabular text-[11px] text-tertiary">"LF"</code>, <code class="font-code-tabular text-[11px] text-tertiary">"Low Fat"</code>, <code class="font-code-tabular text-[11px] text-tertiary">"reg"</code>, and <code class="font-code-tabular text-[11px] text-tertiary">"Regular"</code>.
+              </p>
+</div>
+<div class="p-space-xs rounded bg-surface-container-high/60">
+<span class="font-label-sm text-label-sm text-secondary font-bold block mb-0.5">TREATMENT APPLIED</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Syntactic mapping reduced variants into standard binary categories: <strong class="text-on-surface">"Low Fat"</strong> and <strong class="text-on-surface">"Regular"</strong>.
+              </p>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs font-code-tabular text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">check_circle</span>
+          Resolved 100% lexical redundancy
+        </div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="w-7 h-7 rounded-lg bg-surface-container-high text-primary font-code-tabular text-code-tabular font-bold flex items-center justify-center">02</span>
+<span class="font-label-sm text-label-sm px-space-sm py-0.5 rounded bg-surface-container-low text-on-surface-variant">Numeric Zero</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-sm">Visibility Zero Imputation</h3>
+<div class="space-y-space-sm">
+<div class="p-space-xs rounded bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-tertiary font-bold block mb-0.5">PROBLEM DETECTED</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                526 products had recorded visibility = 0.00, which is physically impossible for retail shelf-allocated inventory.
+              </p>
+</div>
+<div class="p-space-xs rounded bg-surface-container-high/60">
+<span class="font-label-sm text-label-sm text-secondary font-bold block mb-0.5">TREATMENT APPLIED</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Treated 0.00 values as missing nulls, imputing with the subgroup mean visibility for that specific item category.
+              </p>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs font-code-tabular text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">check_circle</span>
+          526 artificial anomalies corrected
+        </div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="w-7 h-7 rounded-lg bg-surface-container-high text-primary font-code-tabular text-code-tabular font-bold flex items-center justify-center">03</span>
+<span class="font-label-sm text-label-sm px-space-sm py-0.5 rounded bg-surface-container-low text-on-surface-variant">Missing Keys</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-sm">Item Weight Matching</h3>
+<div class="space-y-space-sm">
+<div class="p-space-xs rounded bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-tertiary font-bold block mb-0.5">PROBLEM DETECTED</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                1,463 records lacked weight observations, compromising continuous feature matrix integrity.
+              </p>
+</div>
+<div class="p-space-xs rounded bg-surface-container-high/60">
+<span class="font-label-sm text-label-sm text-secondary font-bold block mb-0.5">TREATMENT APPLIED</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                SKU cross-join: imputed null weights using exact matching <code class="font-code-tabular text-[11px] text-primary">Item_Identifier</code> weights present in sibling outlet rows.
+              </p>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs font-code-tabular text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">check_circle</span>
+          1,463 weights reconstructed cleanly
+        </div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="w-7 h-7 rounded-lg bg-surface-container-high text-primary font-code-tabular text-code-tabular font-bold flex items-center justify-center">04</span>
+<span class="font-label-sm text-label-sm px-space-sm py-0.5 rounded bg-surface-container-low text-on-surface-variant">Store Nulls</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-sm">Outlet Size Handling</h3>
+<div class="space-y-space-sm">
+<div class="p-space-xs rounded bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-tertiary font-bold block mb-0.5">PROBLEM DETECTED</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                2,410 missing sizes in stores OUT010, OUT017, and OUT045 due to systematic non-reporting.
+              </p>
+</div>
+<div class="p-space-xs rounded bg-surface-container-high/60">
+<span class="font-label-sm text-label-sm text-secondary font-bold block mb-0.5">TREATMENT APPLIED</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Left as explicit category <strong class="text-on-surface">"Missing / Unspecified"</strong> so the model learns that non-reporting itself signals specific store formats.
+              </p>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs font-code-tabular text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">check_circle</span>
+          Retained informative missingness
+        </div>
+</div>
+</div>
+</section>
+</div></div></main><footer class="w-full bg-surface-container-lowest shadow-[0_-1px_8px_rgba(0,0,0,0.02)] mt-auto"><div class="max-w-7xl mx-auto px-margin-lg py-space-lg flex flex-col md:flex-row items-center justify-between gap-space-sm text-center md:text-left"><p class="font-body-sm text-body-sm text-on-surface-variant">Linear regression on 8,523 training rows. Target is sales in dollars.</p><div class="flex items-center gap-space-md font-label-sm text-label-sm text-on-surface-variant"><span class="text-primary font-semibold">BigMart Retail Intelligence</span><span class="text-outline-variant">•</span><span class="font-code-tabular text-code-tabular">Target: Item_Outlet_Sales</span></div></div></footer></body></html>
