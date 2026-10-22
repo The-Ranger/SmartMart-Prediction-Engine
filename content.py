@@ -1,4 +1,4 @@
-"""Page content taken from the BigMart sales estimator design."""
+"""Page content taken from the Smart Mart Prediction Engine  design."""
 
 from __future__ import annotations
 

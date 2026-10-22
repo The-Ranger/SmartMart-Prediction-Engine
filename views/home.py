@@ -1,4 +1,4 @@
-"""Home page for the BigMart sales estimator."""
+"""Home page for the Smart Mart Prediction Engine."""
 
 import streamlit as st
 

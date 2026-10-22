@@ -16,8 +16,8 @@ def render_header() -> None:
         st.html(
             """
             <div class="bm-brand">
-              <span class="bm-brand-mark">B</span>
-              <span class="bm-brand-name">BigMart Sales Estimator</span>
+              <span class="bm-brand-mark">S</span>
+              <span class="bm-brand-name">Smart Mart Prediction Engine </span>
               <span class="bm-badge"><span class="bm-dot"></span>train.csv • 8,523 rows</span>
             </div>
             """
@@ -34,7 +34,7 @@ def render_footer() -> None:
         """
         <div class="bm-footer">
           <span>Linear regression on 8,523 training rows. Target is sales in dollars.</span>
-          <span><strong>BigMart Retail Intelligence</strong> · Target: Item_Outlet_Sales</span>
+          <span><strong>AI Experts Extreme</strong> · Target: Item_Outlet_Sales</span>
         </div>
         """
     )

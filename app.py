@@ -4,7 +4,7 @@ from ui.chrome import render_footer, render_header
 from ui.theme import inject_theme
 
 st.set_page_config(
-    page_title="BigMart Sales Estimator",
+    page_title="Smart Mart Prediction Engine ",
     page_icon="◈",
     layout="wide",
     initial_sidebar_state="collapsed",
