@@ -21,12 +21,20 @@ STORE_FIELDS = (
     "Outlet_Location_Type",
     "Outlet_Establishment_Year",
 )
+# Sample outlet-type effects ($) so the static mock-up responds to the chosen store type.
+OUTLET_EFFECTS = {
+    "Grocery Store": (-834.60, "Grocery stores sell less per item"),
+    "Supermarket Type1": (284.10, "Supermarkets sell more per item"),
+    "Supermarket Type2": (150.00, "Supermarkets sell more per item"),
+    "Supermarket Type3": (612.20, "Supermarkets sell more per item"),
+}
+SAMPLE_BASE_SALES = 3144.50
 LABELS = {
     "Item_Type": "Item Type",
     "Item_Fat_Content": "Fat Content",
-    "Item_Weight": "Item Weight",
+    "Item_Weight": "Item weight",
     "Item_Visibility": "Item Visibility",
-    "Item_MRP": "Item Maximum Retail Price (MRP)",
+    "Item_MRP": "Item price (MRP, $)",
     "Outlet_Type": "Outlet Type",
     "Outlet_Size": "Outlet Size",
     "Outlet_Location_Type": "Location Tier",
@@ -46,14 +54,14 @@ def render() -> None:
         st.session_state["prediction"] = _sample_result(_values_from_fields(fields))
 
     r_squared = options.get("r_squared")
-    model_name = options.get("model_name") or "OLS Estimator"
+    model_name = options.get("model_name") or "Linear regression (prototype)"
     fit = f"R² = {float(r_squared):.3f}" if isinstance(r_squared, (int, float)) else ""
 
     st.html(
         f"""
-        <span class="bm-kicker">Interactive regression workbench</span>
+        <span class="bm-kicker">Sales estimator</span>
         <h1>Estimate sales</h1>
-        <p class="bm-lead">Configure product specifications and retail outlet parameters to estimate Item_Outlet_Sales in dollars.</p>
+        <p class="bm-lead">Describe a product and a store to see estimated sales for that item at that store.</p>
         <span class="bm-badge"><span class="bm-dot"></span>{esc(model_name)}{(" · " + esc(fit)) if fit else ""}</span>
         """
     )
@@ -63,8 +71,12 @@ def render() -> None:
         with st.form("estimate"):
             _product_fields(fields)
             _store_fields(fields)
-            submitted = st.form_submit_button("Estimate sales", type="primary", width="stretch")
-        if st.button("Reset to sample defaults"):
+            estimate_col, reset_col = st.columns([3, 1])
+            with estimate_col:
+                submitted = st.form_submit_button("Estimate sales", type="primary", width="stretch")
+            with reset_col:
+                reset = st.form_submit_button("Reset", width="stretch")
+        if reset:
             st.session_state["_reset_predict"] = True
             st.rerun()
 
@@ -92,7 +104,7 @@ def _section(title: str, eyebrow: str):
 
 def _product_fields(fields: dict) -> None:
     with st.container(border=True):
-        _section("Product specifications", "Features 1–5")
+        _section("Product specifications", "Step 1 · Product")
         if "Item_Type" in fields:
             _widget("Item_Type", fields["Item_Type"])
         fat, weight = st.columns(2)
@@ -110,7 +122,7 @@ def _product_fields(fields: dict) -> None:
 
 def _store_fields(fields: dict) -> None:
     with st.container(border=True):
-        _section("Store attributes", "Features 6–9")
+        _section("Store attributes", "Step 2 · Store")
         if "Outlet_Type" in fields:
             _widget("Outlet_Type", fields["Outlet_Type"])
         size, tier = st.columns(2)
@@ -138,21 +150,23 @@ def _widget(name: str, spec: dict) -> None:
         options = list(spec.get("options") or [])
         st.segmented_control(label, options, key=key, required=True, width="stretch")
     elif kind == "slider":
-        hint = spec.get("hint")
-        full_label = f"{label} ({hint})" if hint else label
         st.slider(
-            full_label,
+            label,
             min_value=float(spec.get("min", 0)),
             max_value=float(spec.get("max", 1)),
             step=float(spec.get("step", 0.001)),
             key=key,
-            format="%.3f",
+            format="%.1f%%",
         )
-        value = float(st.session_state[key])
-        st.caption(f"{value:.3f} ({value * 100:.1f}%)")
+        if spec.get("hint"):
+            st.caption(str(spec["hint"]))
         ticks = spec.get("ticks") or []
         if ticks:
-            st.caption(" · ".join(str(tick) for tick in ticks))
+            marks = "".join(
+                f"<span style='left:{fraction * 100:.1f}%;transform:translateX(-{fraction * 100:.1f}%)'>{esc(tick_text)}</span>"
+                for tick_text, fraction in ticks
+            )
+            st.html(f"<div class='bm-tick-row'>{marks}</div>")
     else:
         unit = spec.get("unit")
         full_label = f"{label} ({unit})" if unit else label
@@ -171,7 +185,7 @@ def _widget(name: str, spec: dict) -> None:
         if name == "Outlet_Establishment_Year":
             reference = st.session_state.get("_reference_year")
             if isinstance(reference, int):
-                st.caption(f"{reference - int(value)} yrs active")
+                st.caption(f"{reference - int(value)} years open (as of {reference})")
 
 
 def _values_from_fields(fields: dict) -> dict:
@@ -187,27 +201,30 @@ def _sample_result(values: dict) -> dict:
     age = int(PREDICT_OPTIONS["reference_year"]) - year
     mrp = float(values.get("Item_MRP") or 0)
     visibility = float(values.get("Item_Visibility") or 0)
+    outlet_type = values.get("Outlet_Type", "")
+    outlet_effect, outlet_note = OUTLET_EFFECTS.get(outlet_type, OUTLET_EFFECTS["Supermarket Type1"])
+    predicted = SAMPLE_BASE_SALES + outlet_effect
     return {
-        "predicted_sales": 3428.60,
-        "context": f"{values.get('Item_Type', 'Item')} · {values.get('Outlet_Type', 'Outlet')}",
-        "delta_vs_mean": 1247.60,
+        "predicted_sales": predicted,
+        "context": f"{values.get('Item_Type', 'Item')} · {outlet_type or 'Outlet'}",
+        "delta_vs_mean": predicted - 2181,
         "baseline": 2181,
-        "confidence_low": 3050,
-        "confidence_high": 3810,
+        "confidence_low": predicted - 380,
+        "confidence_high": predicted + 380,
         "error_margin": 380,
-        "status": "Prediction generated",
-        "model_code": "OLS",
+        "status": "Sample estimate (prototype)",
+        "model_code": "Prototype",
         "contributions": [
-            {"label": f"Item MRP (${mrp:,.2f})", "value": 1142.30, "note": "Higher than the median price tier"},
-            {"label": f"Outlet type ({values.get('Outlet_Type', '')})", "value": 412.50, "note": "Supermarket formats sell more per item"},
-            {"label": f"Item visibility ({visibility:.3f})", "value": -107.20, "note": "Below a typical eye-level share"},
+            {"label": f"Item price (${mrp:,.2f})", "value": 1142.30, "note": "Higher than the median price tier"},
+            {"label": f"Outlet type ({outlet_type})", "value": outlet_effect, "note": outlet_note},
+            {"label": f"Item visibility ({visibility:.1f}% of shelf)", "value": -107.20, "note": "Less shelf space than average"},
             {"label": f"Store year ({year})", "value": 15.00, "note": f"{age} years since opening"},
             {"label": "Item fat and weight", "value": 0, "note": "These inputs barely move the estimate"},
         ],
         "contribution_note": "How each input sits relative to the training average.",
         "methodology": "Linear regression on 8,523 training rows. Target is sales in dollars.",
         "tip_title": "What moves the estimate",
-        "tip": "Item MRP is the strongest input. Shelf visibility adds less once it passes about 0.12.",
+        "tip": "Item price is the strongest input. Shelf visibility adds less once it passes about 12% of shelf.",
     }
 
 
@@ -216,8 +233,8 @@ def _result(prediction: dict | None) -> None:
         if not prediction:
             st.html(
                 """
-                <span class="bm-label">Predicted Item_Outlet_Sales</span>
-                <p class="bm-empty">Estimate sales to see the predicted dollar amount, a confidence interval, and the features that moved the estimate.</p>
+                <span class="bm-label">Estimated sales (this item, this store)</span>
+                <p class="bm-empty">Estimate sales to see the estimated dollar amount, a likely range, and the inputs that moved the estimate.</p>
                 """
             )
         else:
@@ -236,17 +253,17 @@ def _result(prediction: dict | None) -> None:
             st.html(
                 f"""
                 <div style="display:flex;justify-content:space-between;gap:0.5rem">
-                  <span class="bm-pill"><span class="bm-dot"></span>{esc(prediction.get("status") or "Prediction generated")}</span>
+                  <span class="bm-pill"><span class="bm-dot"></span>{esc(prediction.get("status") or "Sample estimate (prototype)")}</span>
                   <span class="bm-row-note">{esc(prediction.get("model_code") or "")}</span>
                 </div>
-                <span class="bm-label">Predicted Item_Outlet_Sales</span>
+                <span class="bm-label">Estimated sales (this item, this store)</span>
                 <div class="bm-metric">{esc(money(prediction.get("predicted_sales")))}</div>
                 <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin:0.4rem 0 0.8rem">
                   <span class="bm-badge">{esc(prediction.get("context") or "")}</span>
                   {delta_html}
                 </div>
                 <div class="bm-mini">
-                  <span class="bm-label">95% confidence interval</span>
+                  <span class="bm-label" title="95% prediction interval">Likely range</span>
                   <span class="bm-value">{esc(interval)}</span>
                   <span class="bm-row-note">{esc(margin_html)}</span>
                 </div>
@@ -256,7 +273,7 @@ def _result(prediction: dict | None) -> None:
             if contributions:
                 baseline = prediction.get("baseline")
                 baseline_label = f"Baseline: {money(baseline)}" if baseline is not None else ""
-                st.markdown(f"**Feature contribution**  \n{baseline_label}")
+                st.markdown(f"**Feature contribution**  \n{baseline_label}".replace("$", "\\$"))
                 st.caption(prediction.get("contribution_note") or "Marginal difference from the training average.")
                 contribution_rows(contributions)
             if prediction.get("methodology"):

@@ -1,4 +1,4 @@
-"""Model page: fit, coefficients, and cleaning."""
+"""Model & About page: fit, coefficients, planned cleaning, and project credits."""
 
 import streamlit as st
 
@@ -22,7 +22,7 @@ def render() -> None:
     with st.container(border=True):
         st.html(
             f"""
-            <span class="bm-kicker"><span class="bm-dot bm-dot-primary"></span>{esc(data.get("eyebrow") or "Production model")}</span>
+            <span class="bm-kicker"><span class="bm-dot bm-dot-primary"></span>{esc(data.get("eyebrow") or "Prototype model")}</span>
             <span class="bm-row-note">{esc(data.get("updated") or "")}</span>
             <h1>{esc(data.get("title") or "About the model")}</h1>
             <p class="bm-lead">{esc(data.get("subtitle") or "")}</p>
@@ -35,6 +35,7 @@ def render() -> None:
     _diagnostics(data)
     _influence(data)
     _cleaning(data)
+    _about(data.get("about") or {})
 
 
 def _setup(setup: dict) -> None:
@@ -101,7 +102,7 @@ def _diagnostics(data: dict) -> None:
 
 
 def _influence(data: dict) -> None:
-    section_heading("03", "What the model leans on", "Standardized coefficients")
+    section_heading("03", "What the model leans on", "Standardised coefficients")
     left, right = st.columns([1.3, 1])
     with left:
         with st.container(border=True):
@@ -129,12 +130,30 @@ def _influence(data: dict) -> None:
 
 
 def _cleaning(data: dict) -> None:
-    section_heading("04", "Cleaning before training", data.get("cleaning_note") or "")
+    section_heading("04", "Planned cleaning before training", data.get("cleaning_note") or "")
     steps = data.get("cleaning") or []
     if steps:
         cleaning_cards(steps)
     else:
         missing("The preprocessing steps")
+
+
+def _about(about: dict) -> None:
+    if not about:
+        return
+    members = ", ".join(about.get("members") or [])
+    with st.container(border=True):
+        st.html(
+            f"""
+            <span class="bm-label">{esc(about.get("course") or "")}</span>
+            <h3 style="margin:0.35rem 0">{esc(about.get("title") or "About this project")}</h3>
+            <div class="bm-stat-grid bm-cols-3" style="margin-top:0.6rem">
+              <div class="bm-stat"><span class="bm-label">Team</span><span class="bm-value">{esc(about.get("team"))}</span><span class="bm-row-note">{esc(members)}</span></div>
+              <div class="bm-stat"><span class="bm-label">Course</span><span class="bm-value">{esc(about.get("course"))}</span></div>
+              <div class="bm-stat"><span class="bm-label">Dataset</span><span class="bm-value">{esc(about.get("dataset"))}</span></div>
+            </div>
+            """
+        )
 
 
 def _number(value):

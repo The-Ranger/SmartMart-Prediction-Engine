@@ -1,4 +1,4 @@
-"""Page content taken from the Smart Mart Prediction Engine  design."""
+"""Page content for the SmartMart Prediction Engine."""
 
 from __future__ import annotations
 
@@ -8,18 +8,18 @@ _HISTOGRAM_COUNTS = (
 )
 
 HOME = {
-    "hero_eyebrow": "Regression Analytics Platform",
-    "hero_subtitle": "Pick a product and a store, get a sales estimate powered by linear regression on 8,523 historical records.",
+    "hero_eyebrow": "AI Experts Extreme · Sales prediction",
+    "hero_subtitle": "Describe a product and a store, and get an estimated sales figure. Built on 8,523 historical sales records from Big Mart.",
     "stats": [
         {"label": "Target Variable", "value": "Item_Outlet_Sales ($)"},
-        {"label": "Training Set", "value": "8,523 Products"},
-        {"label": "Algorithm", "value": "Multivariate OLS"},
-        {"label": "Validation Fit", "value": "R²: 0.56", "badge": "Optimal", "tone": "positive"},
+        {"label": "Training data", "value": "8,523 rows", "sub": "1,559 products × 10 stores"},
+        {"label": "Algorithm", "value": "Linear regression"},
+        {"label": "Validation Fit", "value": "R²: 0.56", "badge": "Baseline", "tone": "neutral"},
     ],
-    "explore_preview": {"mean_label": "μ = $2,181", "bins": [25, 40, 58, 70, 64, 52, 38, 28, 20, 12, 8]},
+    "explore_preview": {"mean_label": "Average: $2,181", "bins": [25, 40, 58, 70, 64, 52, 38, 28, 20, 12, 8]},
     "predict_preview": {
         "predicted_sales": 2480.35,
-        "badge": "Tier 1 High",
+        "badge": "Above average",
         "interval": "$2,140 – $2,820",
     },
     "model_preview": {
@@ -36,16 +36,16 @@ HOME = {
     },
     "steps": [
         {
-            "title": "Input Parameters",
-            "body": "Supply item specifics (MRP, visibility, fat content, item type) and outlet attributes (tier, size, type, establishment year).",
+            "title": "Describe the product and store",
+            "body": "Enter the item details (price, visibility, fat content, item type) and the store details (tier, size, type, year opened).",
         },
         {
-            "title": "Regression Weights",
-            "body": "A multivariate linear equation evaluates the trained feature coefficients, including encoded store attributes.",
+            "title": "The model weighs each input",
+            "body": "A linear equation gives each product and store detail a weight, learned from the historical sales records.",
         },
         {
-            "title": "Attribution and Output",
-            "body": "A dollar sales forecast, with a confidence interval and the features that raised or lowered it.",
+            "title": "See the estimate and what drove it",
+            "body": "An estimated sales figure in dollars, a likely range, and the inputs that raised or lowered it.",
         },
     ],
 }
@@ -53,11 +53,11 @@ HOME = {
 EXPLORE = {
     "eyebrow": "Exploratory Data Analysis",
     "title": "What the training data shows",
-    "subtitle": "Exploratory data analysis of 8,523 items across 10 retail outlets from train.csv.",
+    "subtitle": "8,523 sales records (1,559 products across 10 stores) from Big Mart's train.csv.",
     "dataset_note": "train.csv (8,523 observations)",
     "pills": [
-        {"label": "12 Features"},
-        {"label": "Cleaned Baseline"},
+        {"label": "12 columns (10 inputs, 1 ID, 1 target)"},
+        {"label": "Raw data · cleaning in Phase 4"},
         {"label": "Target: Item_Outlet_Sales"},
     ],
     "sales_shape": {
@@ -65,9 +65,9 @@ EXPLORE = {
         "median": 1794,
         "minimum": 33.29,
         "maximum": 13086.96,
-        "skew_note": "Skew delta -$387",
-        "min_note": "Low-velocity grocery item",
-        "max_note": "High-tier Supermarket 3 outlier",
+        "skew_note": "Median is $387 below the mean (right-skewed)",
+        "min_note": "Slow-selling grocery item",
+        "max_note": "Top seller at a Supermarket Type3",
         "insight": "Mean about $2,181, median about $1,794, with a long right tail extending to about $13,000.",
         "histogram": [
             {"start": index * 500, "end": (index + 1) * 500, "count": count}
@@ -76,8 +76,8 @@ EXPLORE = {
     },
     "mrp_scatter": {
         "correlation": 0.57,
-        "subtitle": "Strong linear relationship characterized by four distinct price tier bands.",
-        "footnote": "Correlation: +0.57. Distinct pricing bands visible across four MRP clusters.",
+        "subtitle": "Higher-priced items tend to sell more. Each dot is the average sales for a group of similar-priced items.",
+        "footnote": "Correlation +0.57 (moderate).",
         "points": [
             {"mrp": 42, "sales": 620},
             {"mrp": 55, "sales": 910},
@@ -97,15 +97,15 @@ EXPLORE = {
         "subtitle": "Supermarket Type3 generates much higher average turnover per item than grocery stores.",
         "footnote": "Store format accounts for a large share of the variance in item sales.",
         "rows": [
-            {"name": "Supermarket Type3", "value": 3694, "display": "~$3,694", "note": "Highest (OUT027)", "share": "100%", "tone": "positive"},
-            {"name": "Supermarket Type1", "value": 2299, "display": "~$2,299", "note": "6 outlets", "share": "62.2%", "tone": "primary"},
+            {"name": "Supermarket Type3", "value": 3694, "display": "~$3,694", "note": "Highest (OUT027)", "share": "100%", "tone": "primary"},
+            {"name": "Supermarket Type1", "value": 2299, "display": "~$2,299", "note": "6 stores", "share": "62.2%", "tone": "primary"},
             {"name": "Supermarket Type2", "value": 1995, "display": "~$1,995", "note": "OUT018", "share": "54.0%", "tone": "primary"},
-            {"name": "Grocery Store", "value": 340, "display": "~$340", "note": "Lowest (OUT010, OUT019)", "share": "9.2%", "tone": "negative"},
+            {"name": "Grocery Store", "value": 340, "display": "~$340", "note": "Lowest (OUT010, OUT019)", "share": "9.2%", "tone": "neutral"},
         ],
     },
-    "category_note": "Totals favor categories with more rows. Average sales show what a typical product in that category sells.",
+    "category_note": "Totals favour categories with more rows. Average sales show what a typical product in that category sells.",
     "item_type_totals": {
-        "badge": "Top 7 SKU sets",
+        "badge": "Top 7 categories",
         "subtitle": "Aggregate dollar volume is led by categories with more products.",
         "rows": [
             {"name": "Fruits and Vegetables", "value": 2_820_000, "display": "$2.82M"},
@@ -119,7 +119,7 @@ EXPLORE = {
     },
     "item_type_averages": {
         "badge": "Per-product mean",
-        "subtitle": "Starchy foods and seafood lead a typical product, even with fewer rows.",
+        "subtitle": "Starchy foods and seafood lead a typical product, but the gaps are small (about $150 between the top and bottom).",
         "rows": [
             {"name": "Starchy Foods", "value": 2374, "display": "$2,374"},
             {"name": "Seafood", "value": 2326, "display": "$2,326"},
@@ -136,31 +136,38 @@ EXPLORE = {
                 "feature": "Item_Weight",
                 "badge": "17.2% Missing",
                 "headline": "1,463 missing",
-                "detail": "Some outlet inventory dumps skipped gram weights.",
-                "remediation": "Filled from the same item identifier in other outlets.",
+                "detail": "Some store inventory dumps skipped gram weights.",
+                "remediation": "Planned: fill from the same Item_Identifier at other stores.",
             },
             {
                 "feature": "Outlet_Size",
                 "badge": "28.3% Missing",
                 "headline": "2,410 missing",
                 "detail": "Concentrated in OUT010, OUT017, and OUT045.",
-                "remediation": "Kept as its own category, Missing.",
+                "remediation": "Planned: keep as its own \"Unknown\" category.",
             },
             {
                 "feature": "Item_Visibility",
                 "badge": "6.2% Zero",
                 "headline": "526 zero values",
                 "detail": "A stocked item should not have 0% shelf share.",
-                "remediation": "Zeros replaced with the item's mean visibility.",
+                "remediation": "Planned: treat zeros as unrecorded and fill them with the item's average.",
+            },
+            {
+                "feature": "Item_Fat_Content",
+                "badge": "5 labels for 2 values",
+                "headline": "5 labels, 2 values",
+                "detail": "The same two values are typed five ways: \"Low Fat\", \"LF\", \"low fat\", \"Regular\", \"reg\".",
+                "remediation": "Planned: map to Low Fat / Regular.",
             },
         ],
-        "note_title": "Structural non-random missingness",
-        "note": "Weight and size gaps belong to whole outlets, not to random items. The gaps follow how those stores reported data.",
+        "note_title": "Gaps follow whole stores, not random items",
+        "note": "Weight and size gaps belong to whole stores, not to random items. The gaps follow how those stores reported data.",
     },
 }
 
 PREDICT_OPTIONS = {
-    "model_name": "OLS Estimator",
+    "model_name": "Linear regression (prototype)",
     "r_squared": 0.563,
     "reference_year": 2024,
     "fields": {
@@ -183,15 +190,15 @@ PREDICT_OPTIONS = {
             "default": "Snack Foods",
         },
         "Item_Fat_Content": {"widget": "segmented", "options": ["Low Fat", "Regular"], "default": "Low Fat"},
-        "Item_Weight": {"widget": "number", "unit": "kg", "min": 4, "max": 25, "step": 0.05, "default": 12.85},
+        "Item_Weight": {"widget": "number", "min": 4, "max": 25, "step": 0.05, "default": 12.85},
         "Item_Visibility": {
             "widget": "slider",
             "min": 0,
-            "max": 0.35,
-            "step": 0.005,
-            "default": 0.045,
-            "hint": "Shelf share ratio",
-            "ticks": ["0.00 (Minimal)", "0.15 (Average: 0.066)", "0.35 (Primary endcap)"],
+            "max": 35,
+            "step": 0.5,
+            "default": 4.5,
+            "hint": "Share of shelf display area, %",
+            "ticks": [("0%", 0), ("6.6% avg", 6.6 / 35), ("35%", 1)],
         },
         "Item_MRP": {
             "widget": "number",
@@ -199,15 +206,14 @@ PREDICT_OPTIONS = {
             "max": 270,
             "step": 0.5,
             "default": 185.5,
-            "badge": "High impact feature",
-            "help": "Historical dataset range: $31.29 to $266.88. Median: $143.01.",
+            "help": "Strongest driver of the estimate. Typical range \\$31–\\$267 (median \\$143).",
         },
         "Outlet_Type": {
-            "widget": "segmented",
+            "widget": "select",
             "options": ["Grocery Store", "Supermarket Type1", "Supermarket Type2", "Supermarket Type3"],
             "default": "Supermarket Type1",
         },
-        "Outlet_Size": {"widget": "segmented", "options": ["Small", "Medium", "High"], "default": "Medium"},
+        "Outlet_Size": {"widget": "segmented", "options": ["Small", "Medium", "Large"], "default": "Medium"},
         "Outlet_Location_Type": {"widget": "segmented", "options": ["Tier 1", "Tier 2", "Tier 3"], "default": "Tier 2"},
         "Outlet_Establishment_Year": {
             "widget": "number",
@@ -215,29 +221,36 @@ PREDICT_OPTIONS = {
             "max": 2009,
             "step": 1,
             "default": 1999,
-            "help": "Used for the store maturity readout.",
+            "help": "Year the store opened. Between 1985 and 2009.",
         },
     },
 }
 
 MODEL = {
-    "eyebrow": "Production model spec",
+    "about": {
+        "title": "About this project",
+        "team": "AI Experts Extreme (AIEE)",
+        "members": ["Shreyo Bagchee", "Carl Daniel Forrest", "Haylegebrel Gashaw", "Youssef Ghaly"],
+        "course": "SAIT ARTI404",
+        "dataset": "Kaggle Big Mart Sales (train.csv)",
+    },
+    "eyebrow": "Prototype model spec",
     "updated": "Linear regression · train.csv",
     "title": "About the model",
-    "subtitle": "How the regression was fit, how well it does, and what was cleaned before training.",
+    "subtitle": "How the regression was fit, how well it does, and the cleaning we plan before training.",
     "validation_status": "Holdout 20%",
     "diagnostics_note": "Held-out test slice (N = 1,705)",
     "setup": {
         "library": "Ordinary least squares",
         "algorithm": "Linear Regression",
         "algorithm_detail": "OLS",
-        "algorithm_note": "Closed-form ordinary least squares on the cleaned training rows.",
+        "algorithm_note": "Linear regression (ordinary least squares), to be fit once the data is cleaned.",
         "training_records": "8,523 Records",
         "training_note": "Source: train.csv. Target is Item_Outlet_Sales.",
         "target": "Item_Outlet_Sales",
-        "target_note": "Continuous sales in dollars for one item in one outlet.",
+        "target_note": "Continuous sales in dollars for one item in one store.",
         "loss": "Residual Sum of Squares",
-        "loss_note": "Continuous inputs are scaled before the coefficients are fit.",
+        "loss_note": "What the fit minimises. Continuous inputs are scaled before the coefficients are fit.",
         "features": [
             {"name": "Weight"},
             {"name": "Fat Content"},
@@ -259,10 +272,10 @@ MODEL = {
             {
                 "name": "Outlet_Identifier",
                 "detail": "10 stores",
-                "reason": "Store ids would memorize outlets. The model uses type, size, and tier instead.",
+                "reason": "Store ids would memorize stores. The model uses type, size, and tier instead.",
             },
         ],
-        "exclusion_note": "Dropping the raw ids keeps the estimate about the product and the kind of store, not one historic outlet.",
+        "exclusion_note": "Dropping the raw ids keeps the estimate about the product and the kind of store, not one historic store.",
     },
     "metrics": [
         {
@@ -271,7 +284,7 @@ MODEL = {
             "badge": "R²",
             "tone": "positive",
             "subtitle": "56.3% of variance explained",
-            "note": "A solid retail baseline from item and outlet attributes alone.",
+            "note": "A reasonable starting point using only product and store details.",
         },
         {
             "label": "Mean Absolute Error (MAE)",
@@ -284,8 +297,8 @@ MODEL = {
         {
             "label": "Root Mean Squared Error (RMSE)",
             "value": "$1,127",
-            "badge": "Tail sensitive",
-            "tone": "negative",
+            "badge": "Weights big misses",
+            "tone": "neutral",
             "subtitle": "Larger misses count more",
             "note": "RMSE sits above MAE because the high-sales tail is harder to hit.",
         },
@@ -310,16 +323,16 @@ MODEL = {
             {"actual": 3600, "predicted": 3900},
         ],
     },
-    "coefficient_note": "Standardized coefficients. Longer bars pull the dollar estimate harder.",
+    "coefficient_note": "Standardised coefficients (on a common scale). Longer bars move the estimate more; bars left of zero lower it.",
     "coefficients": [
-        {"name": "Item_MRP", "value": 978.40},
-        {"name": "Outlet_Type_Supermarket_Type3", "value": 612.20},
-        {"name": "Outlet_Type_Supermarket_Type1", "value": 284.10},
-        {"name": "Outlet_Location_Tier_2", "value": 36.50},
-        {"name": "Item_Weight", "value": 2.15},
-        {"name": "Outlet_Establishment_Year", "value": -1.80},
-        {"name": "Item_Visibility", "value": -42.80},
-        {"name": "Outlet_Type_Grocery_Store", "value": -834.60},
+        {"name": "Item price (MRP)", "value": 978.40},
+        {"name": "Supermarket Type 3", "value": 612.20},
+        {"name": "Supermarket Type 1", "value": 284.10},
+        {"name": "Location Tier 2", "value": 36.50},
+        {"name": "Item weight", "value": 2.15},
+        {"name": "Year opened", "value": -1.80},
+        {"name": "Item visibility", "value": -42.80},
+        {"name": "Grocery Store", "value": -834.60},
     ],
     "takeaways": [
         {
@@ -336,40 +349,40 @@ MODEL = {
         },
     ],
     "scaling_note": "Continuous inputs are compared on a common scale.",
-    "significance": "MRP and outlet type dominate",
-    "cleaning_note": "Four cleaning steps before the fit",
+    "significance": "Price and store type matter most",
+    "cleaning_note": "Planned cleaning (four steps)",
     "cleaning": [
         {
             "step": "01",
             "kind": "Categorical",
-            "title": "Fat content normalization",
-            "problem": "The same idea was written as low fat, LF, Low Fat, reg, and Regular.",
-            "treatment": "Mapped to two labels: Low Fat and Regular.",
-            "result": "One pair of fat-content labels.",
+            "title": "Fat content normalisation",
+            "problem": "The same idea is written as low fat, LF, Low Fat, reg, and Regular.",
+            "treatment": "Map to two labels: Low Fat and Regular.",
+            "result": "To do: 5 labels down to 2.",
         },
         {
             "step": "02",
             "kind": "Numeric zero",
             "title": "Visibility zero imputation",
-            "problem": "526 products were recorded with visibility 0.00.",
-            "treatment": "Those zeros were treated as missing and filled with the item category's mean visibility.",
-            "result": "526 zero values replaced.",
+            "problem": "526 products are recorded with visibility 0.00.",
+            "treatment": "Treat those zeros as missing and fill them with the item category's average visibility.",
+            "result": "To do: 526 zeros.",
         },
         {
             "step": "03",
             "kind": "Missing values",
             "title": "Item weight matching",
-            "problem": "1,463 records had no weight.",
-            "treatment": "Filled from the same Item_Identifier where another outlet had recorded the weight.",
-            "result": "1,463 weights filled from sibling rows.",
+            "problem": "1,463 records have no weight.",
+            "treatment": "Fill from the same Item_Identifier where another store recorded the weight.",
+            "result": "To do: 1,463 weights.",
         },
         {
             "step": "04",
             "kind": "Store nulls",
             "title": "Outlet size handling",
-            "problem": "2,410 sizes were missing, mostly in OUT010, OUT017, and OUT045.",
-            "treatment": "Left as an explicit Missing category so the model can learn that pattern.",
-            "result": "Missing size kept as its own level.",
+            "problem": "2,410 sizes are missing, mostly in OUT010, OUT017, and OUT045.",
+            "treatment": "Keep as an explicit \"Unknown\" category so the model can learn that pattern.",
+            "result": "To do: keep \"Unknown\" as its own level.",
         },
     ],
 }
