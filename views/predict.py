@@ -244,12 +244,16 @@ def _result(prediction: dict | None) -> None:
                 <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin:0.4rem 0 0.8rem">
                   <span class="bm-badge">{esc(prediction.get("context") or "")}</span>
                   {delta_html}
-                </div>
                 <div class="bm-mini">
-                  <span class="bm-label">95% confidence interval</span>
-                  <span class="bm-value">{esc(interval)}</span>
-                  <span class="bm-row-note">{esc(margin_html)}</span>
-                </div>
+                    <span class="bm-label">95% confidence interval</span>
+                    <span class="bm-value">{esc(interval)}</span>
+                    <span class="bm-row-note">{esc(margin_html)}</span>
+                    <p style="font-size:0.85rem; margin:0.5rem 0 0; line-height:1.5;">
+                        This range represents uncertainty in the model's estimate.
+                        It does not guarantee the actual sales value.
+                    </p>
+                </div>  
+             
                 """
             )
             contributions = prediction.get("contributions") or []
