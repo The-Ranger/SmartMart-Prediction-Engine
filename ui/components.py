@@ -1,4 +1,4 @@
-"""HTML blocks that follow the BigMart card layout."""
+"""HTML blocks that follow the SmartMart card layout."""
 
 from __future__ import annotations
 
@@ -24,13 +24,15 @@ def stat_grid(stats: list[dict[str, Any]]) -> None:
     for stat in stats:
         badge = stat.get("badge")
         tone = stat.get("tone", "positive")
-        pill_class = "bm-pill" if tone == "positive" else "bm-pill-risk" if tone == "negative" else "bm-pill-neutral"
+        pill_class = "bm-pill" if tone == "positive" else "bm-pill bm-pill-risk" if tone == "negative" else "bm-pill bm-pill-neutral"
         badge_html = f"<span class='{pill_class}'>{esc(badge)}</span>" if badge else ""
+        sub_html = f"<span class='bm-row-note'>{esc(stat.get('sub'))}</span>" if stat.get("sub") else ""
         cells.append(
             f"""
             <div class="bm-stat">
               <span class="bm-label">{esc(stat.get("label"))}</span>
               <span class="bm-value">{esc(stat.get("value"))}</span>
+              {sub_html}
               {badge_html}
             </div>
             """
@@ -124,7 +126,14 @@ def coefficient_rows(rows: list[dict[str, Any]]) -> None:
         st.caption("No coefficients to show.")
         return
     peak = max(abs(float(row.get("value") or 0)) for row in rows) or 1
-    blocks = []
+    blocks = [
+        """
+        <div class="bm-legend">
+          <span><i class="pos"></i>Raises the estimate</span>
+          <span><i class="neg"></i>Lowers the estimate</span>
+        </div>
+        """
+    ]
     for row in rows:
         value = float(row.get("value") or 0)
         width = max(1, min(50, abs(value) / peak * 50))
@@ -157,13 +166,13 @@ def quality_cards(issues: list[dict[str, Any]]) -> None:
               <div class="bm-metric" style="font-size:24px">{esc(issue.get("headline"))}</div>
               <p class="bm-lead" style="font-size:13px">{esc(issue.get("detail"))}</p>
               <div class="bm-mini">
-                <span class="bm-label">Remediation</span>
+                <span class="bm-label">Planned fix</span>
                 <span class="bm-value">{esc(issue.get("remediation"))}</span>
               </div>
             </div>
             """
         )
-    st.html(f"<div class='bm-quality-grid' style='grid-template-columns:repeat(3,minmax(0,1fr))'>{''.join(cards)}</div>")
+    st.html(f"<div class='bm-quality-grid bm-cols-auto'>{''.join(cards)}</div>")
 
 
 def cleaning_cards(steps: list[dict[str, Any]]) -> None:
@@ -178,25 +187,25 @@ def cleaning_cards(steps: list[dict[str, Any]]) -> None:
               </div>
               <h3 style="margin:0.6rem 0">{esc(step.get("title"))}</h3>
               <div class="bm-mini">
-                <span class="bm-label">Problem detected</span>
+                <span class="bm-label">Problem found</span>
                 <span class="bm-value" style="font-weight:500">{esc(step.get("problem"))}</span>
               </div>
               <div class="bm-mini" style="margin-top:0.45rem">
-                <span class="bm-label">Treatment applied</span>
+                <span class="bm-label">Planned treatment</span>
                 <span class="bm-value" style="font-weight:500">{esc(step.get("treatment"))}</span>
               </div>
               <div class="bm-row-note" style="margin-top:0.6rem">{esc(step.get("result"))}</div>
             </div>
             """
         )
-    st.html(f"<div class='bm-clean-grid' style='grid-template-columns:repeat(4,minmax(0,1fr))'>{''.join(cards)}</div>")
+    st.html(f"<div class='bm-clean-grid bm-cols-4'>{''.join(cards)}</div>")
 
 
 def metric_tiles(metrics: list[dict[str, Any]]) -> None:
     cards = []
     for metric in metrics:
         tone = metric.get("tone", "neutral")
-        pill = "bm-pill" if tone == "positive" else "bm-pill-risk" if tone == "negative" else "bm-pill-neutral"
+        pill = "bm-pill" if tone == "positive" else "bm-pill bm-pill-risk" if tone == "negative" else "bm-pill bm-pill-neutral"
         cards.append(
             f"""
             <div class="bm-issue">
@@ -210,7 +219,7 @@ def metric_tiles(metrics: list[dict[str, Any]]) -> None:
             </div>
             """
         )
-    st.html(f"<div class='bm-quality-grid' style='grid-template-columns:repeat(3,minmax(0,1fr))'>{''.join(cards)}</div>")
+    st.html(f"<div class='bm-quality-grid bm-cols-3'>{''.join(cards)}</div>")
 
 
 def feature_chips(features: list[dict[str, Any]]) -> None:
@@ -243,7 +252,7 @@ def flow_steps(steps: list[dict[str, Any]]) -> None:
             </div>
             """
         )
-    st.html(f"<div class='bm-quality-grid' style='grid-template-columns:repeat(3,minmax(0,1fr))'>{''.join(cards)}</div>")
+    st.html(f"<div class='bm-quality-grid bm-cols-3'>{''.join(cards)}</div>")
 
 
 def missing(label: str) -> None:

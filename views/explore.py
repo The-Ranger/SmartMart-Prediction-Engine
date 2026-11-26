@@ -36,16 +36,16 @@ def render() -> None:
 
 
 def _sales_shape(shape: dict) -> None:
-    section_heading("01", "Sales shape", "Target variable profile")
+    section_heading("01", "How much does each item sell?", "Each bar counts how many product–store pairs sold within that $500 range")
     with st.container(border=True):
         if not shape:
             missing("The sales distribution")
             return
         stats = [
             {"label": "Mean target", "value": money(shape.get("mean"), approx=True)},
-            {"label": "Median target", "value": money(shape.get("median"), approx=True), "badge": shape.get("skew_note"), "tone": "positive"},
+            {"label": "Median target", "value": money(shape.get("median"), approx=True), "badge": shape.get("skew_note"), "tone": "neutral"},
             {"label": "Minimum", "value": money(shape.get("minimum")), "badge": shape.get("min_note"), "tone": "neutral"},
-            {"label": "Maximum", "value": money(shape.get("maximum")), "badge": shape.get("max_note"), "tone": "negative"},
+            {"label": "Maximum", "value": money(shape.get("maximum")), "badge": shape.get("max_note"), "tone": "neutral"},
         ]
         stat_grid(stats)
         bins = shape.get("histogram") or []
@@ -69,7 +69,7 @@ def _alignment(scatter: dict, outlets: dict) -> None:
             st.html(
                 f"""
                 <span class="bm-label">Continuous linear driver</span>
-                <h3>Item MRP vs Item_Outlet_Sales</h3>
+                <h3>Item price vs sales</h3>
                 <span class="bm-pill-neutral bm-pill">{esc(badge or "")}</span>
                 <p class="bm-lead" style="font-size:13px">{esc(scatter.get("subtitle") or "")}</p>
                 """
@@ -77,7 +77,7 @@ def _alignment(scatter: dict, outlets: dict) -> None:
             points = scatter.get("points") or []
             if points:
                 st.altair_chart(
-                    charts.scatter(points, x="mrp", y="sales", x_title="Item MRP ($)", y_title="Item outlet sales ($)"),
+                    charts.scatter(points, x="mrp", y="sales", x_title="Item price, MRP ($)", y_title="Sales per item per store ($)"),
                     use_container_width=True,
                 )
             else:
@@ -89,7 +89,7 @@ def _alignment(scatter: dict, outlets: dict) -> None:
             st.html(
                 f"""
                 <span class="bm-label">Store format impact</span>
-                <h3>Average sales by outlet type</h3>
+                <h3>Average sales by store type</h3>
                 <p class="bm-lead" style="font-size:13px">{esc(outlets.get("subtitle") or "")}</p>
                 """
             )
@@ -129,7 +129,7 @@ def _categories(data: dict) -> None:
 
 
 def _quality(quality: dict) -> None:
-    section_heading("04", "Data quality and missingness", "Sanity and pipeline remediation")
+    section_heading("04", "Data quality and missingness", "Issues found in the raw data, and how we plan to fix them")
     issues = quality.get("issues") or []
     if issues:
         quality_cards(issues)

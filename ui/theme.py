@@ -1,4 +1,4 @@
-"""Inject the BigMart design tokens into the Streamlit app."""
+"""Inject the SmartMart design tokens into the Streamlit app."""
 
 from pathlib import Path
 

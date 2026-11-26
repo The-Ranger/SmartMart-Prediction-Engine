@@ -1,6 +1,8 @@
-# BigMart Sales Estimator
+# SmartMart Prediction Engine
 
-Streamlit front end for the BigMart sales estimator. Four pages follow the design in `stitch_bigmart_sales_estimator`: Home, Explore, Predict, and Model.
+Streamlit front end for the SmartMart Prediction Engine, built by AI Experts Extreme (AIEE) for SAIT ARTI404. Four pages follow the design in `html_code/`: Home, Explore, Predict, and Model & About.
+
+The site logo lives in `images/` (`logo.svg`, `logo.png`, and `favicon.png` for the browser tab).
 
 ## Requirements
 
