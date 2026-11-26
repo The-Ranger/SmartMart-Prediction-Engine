@@ -214,6 +214,11 @@ def _predict_fields() -> dict:
     price = fields["Item_MRP"]
     year = fields["Outlet_Establishment_Year"]
     return {
+        "Item_Category": {
+            "widget": "segmented",
+            "options": ["Food", "Drinks", "Non-Consumable"],
+            "default": "Food",
+        },
         "Item_Type": {"widget": "select", **fields["Item_Type"]},
         "Item_Fat_Content": {"widget": "segmented", **fields["Item_Fat_Content"]},
         "Item_Weight": {"widget": "number", "unit": "kg", "step": 0.01, **fields["Item_Weight"]},

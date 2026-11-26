@@ -2,13 +2,21 @@
 
 from __future__ import annotations
 
+import json
+import os
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+
 import streamlit as st
+from dotenv import load_dotenv
 
 from content import PREDICT_OPTIONS
 from ui.components import contribution_rows
 from ui.format import esc, money, signed_money
 
 PRODUCT_FIELDS = (
+    "Item_Category",
     "Item_Type",
     "Item_Fat_Content",
     "Item_Weight",
@@ -22,6 +30,7 @@ STORE_FIELDS = (
     "Outlet_Establishment_Year",
 )
 LABELS = {
+    "Item_Category": "Item Category",
     "Item_Type": "Item Type",
     "Item_Fat_Content": "Fat Content",
     "Item_Weight": "Item Weight",
@@ -32,6 +41,8 @@ LABELS = {
     "Outlet_Location_Type": "Location Tier",
     "Outlet_Establishment_Year": "Year Established",
 }
+
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 
 def render() -> None:
@@ -71,12 +82,62 @@ def render() -> None:
     if "prediction" not in st.session_state:
         st.session_state["prediction"] = _sample_result(_values_from_fields(fields))
     if submitted:
-        st.session_state["prediction"] = _sample_result(
-            {name: st.session_state.get(f"predict_{name}") for name in (*PRODUCT_FIELDS, *STORE_FIELDS)}
-        )
+        values = {name: st.session_state.get(f"predict_{name}") for name in (*PRODUCT_FIELDS, *STORE_FIELDS)}
+        with form_col:
+            predicted = _post_inputs(values)
+        result = _sample_result(values)
+        if predicted is not None:
+            result["predicted_sales"] = predicted
+            result["delta_vs_mean"] = predicted - result["baseline"]
+        else:
+            result["status"] = "Sample estimate"
+        st.session_state["prediction"] = result
 
     with result_col:
         _result(st.session_state.get("prediction"))
+
+
+def _post_inputs(values: dict) -> float | None:
+    url = os.getenv("API_URL")
+    if not url:
+        st.error("API_URL is not set.")
+        return None
+    request = Request(
+        url,
+        data=json.dumps(values).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urlopen(request, timeout=10) as response:
+            body = json.loads(response.read() or b"null")
+    except HTTPError as error:
+        st.error(f"{url} returned HTTP {error.code}: {error.read().decode('utf-8', 'replace')}")
+        return None
+    except (URLError, TimeoutError) as error:
+        st.error(f"Could not reach {url}: {error}")
+        return None
+    except json.JSONDecodeError:
+        st.error(f"{url} did not return JSON.")
+        return None
+
+    predicted = _predicted_sales(body)
+    if predicted is None:
+        st.error(f"No predicted sales value in the response: {body}")
+    return predicted
+
+
+def _predicted_sales(body) -> float | None:
+    if isinstance(body, list) and body:
+        body = body[0]
+    if isinstance(body, dict):
+        for key in ("predicted_sales", "prediction", "Item_Outlet_Sales"):
+            if key in body:
+                return _predicted_sales(body[key])
+        return None
+    if isinstance(body, (int, float)) and not isinstance(body, bool):
+        return float(body)
+    return None
 
 
 def _section(title: str, eyebrow: str):
@@ -92,7 +153,9 @@ def _section(title: str, eyebrow: str):
 
 def _product_fields(fields: dict) -> None:
     with st.container(border=True):
-        _section("Product specifications", "Features 1–5")
+        _section("Product specifications", "Features 1–6")
+        if "Item_Category" in fields:
+            _widget("Item_Category", fields["Item_Category"])
         if "Item_Type" in fields:
             _widget("Item_Type", fields["Item_Type"])
         fat, weight = st.columns(2)
@@ -110,7 +173,7 @@ def _product_fields(fields: dict) -> None:
 
 def _store_fields(fields: dict) -> None:
     with st.container(border=True):
-        _section("Store attributes", "Features 6–9")
+        _section("Store attributes", "Features 7–10")
         if "Outlet_Type" in fields:
             _widget("Outlet_Type", fields["Outlet_Type"])
         size, tier = st.columns(2)
