@@ -19,6 +19,10 @@ cases = [
     ("Valid request", sample),
     ("Cheap item, zero visibility", {**sample, 'Item_MRP': 50, 'Item_Visibility': 0}),
     ("Grocery store, Tier 3", {**sample, 'Outlet_Type': 'Grocery Store', 'Outlet_Location_Type': 'Tier 3'}),
+    ("Missing field", {k: v for k, v in sample.items() if k != 'Item_MRP'}),
+    ("Wrong type", {**sample, 'Item_Weight': 'heavy'}),
+    ("Out of range", {**sample, 'Item_Visibility': 1.5, 'Outlet_Establishment_Year': 3000}),
+    ("Unknown category", {**sample, 'Outlet_Size': 'Huge'}),
 ]
 
 for name, payload in cases:
