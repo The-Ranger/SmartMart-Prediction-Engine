@@ -1,39 +1,289 @@
-"""Page content taken from the Smart Mart Prediction Engine  design."""
+"""Page content. Sentences stay here. Numbers come from content_data.json."""
 
 from __future__ import annotations
 
-_HISTOGRAM_COUNTS = (
-    180, 520, 900, 1100, 1040, 820, 640, 480, 360, 260, 180, 120,
-    80, 50, 30, 18, 12, 8, 6, 4, 3, 2, 2, 1, 1, 1,
-)
+import json
+from pathlib import Path
+
+_DATA_PATH = Path(__file__).with_name("content_data.json")
+_data = json.loads(_DATA_PATH.read_text(encoding="utf-8"))
+
+_home = _data["home"]
+_header = _data["explore_header"]
+_sales = _data["sales_histogram"]
+_preview = _data["sales_preview"]
+_mrp = _data["mrp_scatter"]
+_outlets = _data["outlet_type_bars"]
+_totals = _data["item_type_totals"]
+_averages = _data["item_type_averages"]
+_quality = _data["quality"]
+_predict = _data["predict_options"]
+_model = _data["model"]
+_fit = _data["actual_vs_predicted"]
+
+_NUMERIC = {"Item_Weight", "Item_Visibility", "Item_MRP", "Outlet_Establishment_Year"}
+
+
+def _money(value: float, *, approx: bool = False) -> str:
+    number = abs(float(value))
+    if number >= 1_000_000:
+        body = f"${number / 1_000_000:.2f}M"
+    elif number >= 100:
+        body = f"${number:,.0f}"
+    else:
+        body = f"${number:,.2f}"
+    return f"~{body}" if approx else body
+
+
+def _share(value: float, peak: float) -> str:
+    share = float(value) / peak * 100
+    if abs(share - 100) < 0.05:
+        return "100%"
+    return f"{share:.1f}%"
+
+
+def _gap_text(gaps: list[dict]) -> str:
+    parts = []
+    for gap in gaps:
+        if gap["missing"] == gap["total"]:
+            parts.append(f"{gap['outlet']} (every row)")
+        else:
+            parts.append(f"{gap['outlet']} ({gap['missing']:,} of {gap['total']:,})")
+    return ", ".join(parts)
+
+
+def _outlet_rows(rows: list[dict]) -> list[dict]:
+    peak = rows[0]["value"] if rows else 1
+    built = []
+    last = len(rows) - 1
+    for index, row in enumerate(rows):
+        outlets = row["outlets"]
+        if index == 0:
+            note, tone = f"Highest ({', '.join(outlets)})", "positive"
+        elif index == last:
+            note, tone = f"Lowest ({', '.join(outlets)})", "negative"
+        else:
+            note = f"{len(outlets)} outlets" if len(outlets) > 1 else outlets[0]
+            tone = "primary"
+        built.append(
+            {
+                "name": row["name"],
+                "value": row["value"],
+                "display": _money(row["value"], approx=True),
+                "note": note,
+                "share": _share(row["value"], peak),
+                "tone": tone,
+            }
+        )
+    return built
+
+
+def _ranked(rows: list[dict]) -> list[dict]:
+    return [
+        {"name": row["name"], "value": row["value"], "display": _money(row["value"])}
+        for row in rows
+    ]
+
+
+def _quality_block(quality: dict) -> dict:
+    rows = quality["rows"]
+    issues = []
+    notes = []
+    if quality["weight_missing"]:
+        where = _gap_text(quality["weight_gaps"])
+        issues.append(
+            {
+                "feature": "Item_Weight",
+                "badge": f"{quality['weight_missing'] / rows:.1%} Missing",
+                "headline": f"{quality['weight_missing']:,} missing",
+                "detail": f"Missing in {where}.",
+                "remediation": "The model fill uses the median weight of the same Item_Identifier.",
+            }
+        )
+        notes.append(f"Item weight is missing in {where}.")
+    if quality["size_missing"]:
+        where = _gap_text(quality["size_gaps"])
+        issues.append(
+            {
+                "feature": "Outlet_Size",
+                "badge": f"{quality['size_missing'] / rows:.1%} Missing",
+                "headline": f"{quality['size_missing']:,} missing",
+                "detail": f"Missing in {where}.",
+                "remediation": "The model keeps the blank size as its own level, Missing.",
+            }
+        )
+        notes.append(f"Outlet size is missing in {where}.")
+    if quality["visibility_zeros"]:
+        issues.append(
+            {
+                "feature": "Item_Visibility",
+                "badge": f"{quality['visibility_zeros'] / rows:.1%} Zero",
+                "headline": f"{quality['visibility_zeros']:,} zero values",
+                "detail": f"{quality['visibility_zeros']:,} of {rows:,} rows have visibility 0.",
+                "remediation": "The zeros are left as recorded. The model is fit with them.",
+            }
+        )
+    return {
+        "issues": issues,
+        "note_title": "Missingness by outlet" if notes else "",
+        "note": " ".join(notes),
+    }
+
+
+def _cleaning(model: dict) -> list[dict]:
+    steps = []
+    labels = model["fat_labels"]
+    if labels:
+        mapped = sum(item["count"] for item in labels if item["mapped_to"])
+        parts = []
+        for item in labels:
+            if item["mapped_to"]:
+                parts.append(f"{item['label']} ({item['count']:,}) maps to {item['mapped_to']}")
+            else:
+                parts.append(f"{item['label']} ({item['count']:,}) is left unchanged")
+        steps.append(
+            {
+                "kind": "Categorical",
+                "title": "Fat content labels",
+                "problem": f"{sum(item['count'] for item in labels):,} rows use a label other than Low Fat or Regular.",
+                "treatment": ". ".join(parts) + ".",
+                "result": f"{mapped:,} labels mapped before the fit.",
+            }
+        )
+    if model["visibility_zeros"]:
+        steps.append(
+            {
+                "kind": "Numeric zero",
+                "title": "Visibility zeros",
+                "problem": f"{model['visibility_zeros']:,} rows have visibility 0.",
+                "treatment": "No replacement. The recorded zero is the model input.",
+                "result": f"{model['visibility_zeros']:,} zero values kept.",
+            }
+        )
+    if model["weight_missing"]:
+        steps.append(
+            {
+                "kind": "Missing values",
+                "title": "Item weight",
+                "problem": f"{model['weight_missing']:,} rows have no weight.",
+                "treatment": "Filled with the median weight of the same Item_Identifier, then the overall median.",
+                "result": f"{model['weight_missing']:,} weights filled before the fit.",
+            }
+        )
+    if model["size_missing"]:
+        steps.append(
+            {
+                "kind": "Store nulls",
+                "title": "Outlet size",
+                "problem": f"{model['size_missing']:,} sizes are missing: {_gap_text(model['size_gaps'])}.",
+                "treatment": "Blank size is kept as the level Missing.",
+                "result": "Missing size is its own coefficient level.",
+            }
+        )
+    for index, step in enumerate(steps, start=1):
+        step["step"] = f"{index:02d}"
+    return steps
+
+
+def _takeaways(coefficients: list[dict]) -> list[dict]:
+    top = coefficients[0]
+    if top["name"] in _NUMERIC:
+        body = f"Largest absolute coefficient ({top['value']:+.2f}) on a standardized input."
+    else:
+        body = (
+            f"Largest absolute coefficient ({top['value']:+.2f}), "
+            "relative to the dropped category level."
+        )
+    points = [{"title": top["name"], "body": body}]
+    numeric = [row for row in coefficients if row["name"] in _NUMERIC]
+    if numeric:
+        quiet = min(numeric, key=lambda row: abs(row["value"]))
+        if quiet["name"] != top["name"]:
+            points.append(
+                {
+                    "title": quiet["name"],
+                    "body": f"Smallest absolute numeric coefficient ({quiet['value']:+.2f}).",
+                }
+            )
+    return points
+
+
+def _predict_fields() -> dict:
+    fields = _predict["fields"]
+    visibility = fields["Item_Visibility"]
+    price = fields["Item_MRP"]
+    year = fields["Outlet_Establishment_Year"]
+    return {
+        "Item_Type": {"widget": "select", **fields["Item_Type"]},
+        "Item_Fat_Content": {"widget": "segmented", **fields["Item_Fat_Content"]},
+        "Item_Weight": {"widget": "number", "unit": "kg", "step": 0.01, **fields["Item_Weight"]},
+        "Item_Visibility": {
+            "widget": "slider",
+            "step": 0.001,
+            "hint": "Shelf share ratio",
+            "min": visibility["min"],
+            "max": visibility["max"],
+            "default": visibility["default"],
+            "ticks": [
+                f"{visibility['min']:.2f}",
+                f"{visibility['mean']:.3f} mean",
+                f"{visibility['max']:.2f}",
+            ],
+        },
+        "Item_MRP": {
+            "widget": "number",
+            "step": 0.01,
+            "min": price["min"],
+            "max": price["max"],
+            "default": price["default"],
+            "badge": "Largest numeric coefficient"
+            if _predict["largest_numeric_feature"] == "Item_MRP"
+            else "",
+            "help": (
+                f"Observed range {_money(price['min'])} to {_money(price['max'])}. "
+                f"Median {_money(price['default'])}."
+            ),
+        },
+        "Outlet_Type": {"widget": "segmented", **fields["Outlet_Type"]},
+        "Outlet_Size": {"widget": "segmented", **fields["Outlet_Size"]},
+        "Outlet_Location_Type": {"widget": "segmented", **fields["Outlet_Location_Type"]},
+        "Outlet_Establishment_Year": {
+            "widget": "number",
+            "step": 1,
+            "help": "Used for the store maturity readout.",
+            "min": year["min"],
+            "max": year["max"],
+            "default": year["default"],
+        },
+    }
+
+
+_r2 = _home["r_squared"]
+_outlet_rows = _outlet_rows(_outlets)
+_shown_coefficients = _model["coefficients"][:12]
 
 HOME = {
     "hero_eyebrow": "Regression Analytics Platform",
-    "hero_subtitle": "Pick a product and a store, get a sales estimate powered by linear regression on 8,523 historical records.",
+    "hero_subtitle": (
+        "Pick a product and a store, get a sales estimate powered by linear regression on "
+        f"{_home['rows']:,} historical records."
+    ),
     "stats": [
         {"label": "Target Variable", "value": "Item_Outlet_Sales ($)"},
-        {"label": "Training Set", "value": "8,523 Products"},
+        {"label": "Training Set", "value": f"{_home['rows']:,} Rows ({_home['products']:,} Products)"},
         {"label": "Algorithm", "value": "Multivariate OLS"},
-        {"label": "Validation Fit", "value": "R²: 0.56", "badge": "Optimal", "tone": "positive"},
+        {
+            "label": "Validation Fit",
+            "value": f"R²: {_r2:.2f}",
+            "tone": "positive" if _r2 > 0 else "negative" if _r2 < 0 else "neutral",
+        },
     ],
-    "explore_preview": {"mean_label": "μ = $2,181", "bins": [25, 40, 58, 70, 64, 52, 38, 28, 20, 12, 8]},
+    "explore_preview": {"mean_label": f"μ = {_money(_preview['mean'])}", "bins": _preview["bins"]},
     "predict_preview": {
-        "predicted_sales": 2480.35,
-        "badge": "Tier 1 High",
-        "interval": "$2,140 – $2,820",
+        "predicted_sales": _home["predicted_sales"],
+        "badge": f"{_home['outlet_location_type']} {_home['outlet_size']}",
     },
-    "model_preview": {
-        "rmse_label": "RMSE: 1,127",
-        "points": [
-            {"x": 1, "y": 1.1},
-            {"x": 2, "y": 1.6},
-            {"x": 3, "y": 2.2},
-            {"x": 4, "y": 3.4},
-            {"x": 5, "y": 3.1},
-            {"x": 6, "y": 4.6},
-            {"x": 7, "y": 5.2},
-        ],
-    },
+    "model_preview": {"rmse_label": f"RMSE: {_home['rmse']:,.0f}", "points": _home["preview_points"]},
     "steps": [
         {
             "title": "Input Parameters",
@@ -53,171 +303,63 @@ HOME = {
 EXPLORE = {
     "eyebrow": "Exploratory Data Analysis",
     "title": "What the training data shows",
-    "subtitle": "Exploratory data analysis of 8,523 items across 10 retail outlets from train.csv.",
-    "dataset_note": "train.csv (8,523 observations)",
+    "subtitle": (
+        f"{_header['products']:,} products in {_header['rows']:,} rows across "
+        f"{_header['outlets']} outlets in train.csv."
+    ),
+    "dataset_note": f"train.csv ({_header['rows']:,} observations)",
     "pills": [
-        {"label": "12 Features"},
-        {"label": "Cleaned Baseline"},
+        {"label": f"{_header['columns']} Columns"},
+        {"label": f"{_header['outlets']} Outlets"},
         {"label": "Target: Item_Outlet_Sales"},
     ],
     "sales_shape": {
-        "mean": 2181,
-        "median": 1794,
-        "minimum": 33.29,
-        "maximum": 13086.96,
-        "skew_note": "Skew delta -$387",
-        "min_note": "Low-velocity grocery item",
-        "max_note": "High-tier Supermarket 3 outlier",
-        "insight": "Mean about $2,181, median about $1,794, with a long right tail extending to about $13,000.",
-        "histogram": [
-            {"start": index * 500, "end": (index + 1) * 500, "count": count}
-            for index, count in enumerate(_HISTOGRAM_COUNTS)
-        ],
+        "mean": _sales["mean"],
+        "median": _sales["median"],
+        "minimum": _sales["minimum"],
+        "maximum": _sales["maximum"],
+        "skew_note": f"Skew {_sales['skew']:+.2f}",
+        "min_note": f"{_sales['minimum_item_type']} · {_sales['minimum_outlet_type']}",
+        "max_note": f"{_sales['maximum_item_type']} · {_sales['maximum_outlet_type']}",
+        "insight": (
+            f"Mean {_money(_sales['mean'])}, median {_money(_sales['median'])}, "
+            f"with a maximum of {_money(_sales['maximum'])}."
+        ),
+        "histogram": _sales["histogram"],
     },
     "mrp_scatter": {
-        "correlation": 0.57,
-        "subtitle": "Strong linear relationship characterized by four distinct price tier bands.",
-        "footnote": "Correlation: +0.57. Distinct pricing bands visible across four MRP clusters.",
-        "points": [
-            {"mrp": 42, "sales": 620},
-            {"mrp": 55, "sales": 910},
-            {"mrp": 68, "sales": 1240},
-            {"mrp": 90, "sales": 1400},
-            {"mrp": 110, "sales": 1980},
-            {"mrp": 128, "sales": 2460},
-            {"mrp": 150, "sales": 2100},
-            {"mrp": 175, "sales": 3200},
-            {"mrp": 198, "sales": 4100},
-            {"mrp": 220, "sales": 3600},
-            {"mrp": 245, "sales": 5200},
-            {"mrp": 262, "sales": 6400},
-        ],
+        "correlation": _mrp["correlation"],
+        "subtitle": f"Linear correlation is {_mrp['correlation']:+.2f}.",
+        "footnote": f"Correlation: {_mrp['correlation']:+.2f}.",
+        "points": _mrp["points"],
     },
     "outlet_types": {
-        "subtitle": "Supermarket Type3 generates much higher average turnover per item than grocery stores.",
-        "footnote": "Store format accounts for a large share of the variance in item sales.",
-        "rows": [
-            {"name": "Supermarket Type3", "value": 3694, "display": "~$3,694", "note": "Highest (OUT027)", "share": "100%", "tone": "positive"},
-            {"name": "Supermarket Type1", "value": 2299, "display": "~$2,299", "note": "6 outlets", "share": "62.2%", "tone": "primary"},
-            {"name": "Supermarket Type2", "value": 1995, "display": "~$1,995", "note": "OUT018", "share": "54.0%", "tone": "primary"},
-            {"name": "Grocery Store", "value": 340, "display": "~$340", "note": "Lowest (OUT010, OUT019)", "share": "9.2%", "tone": "negative"},
-        ],
+        "subtitle": (
+            f"{_outlet_rows[0]['name']} averages {_outlet_rows[0]['display']} per item. "
+            f"{_outlet_rows[-1]['name']} averages {_outlet_rows[-1]['display']}."
+        ),
+        "footnote": "Shares compare each outlet type's average with the highest average.",
+        "rows": _outlet_rows,
     },
     "category_note": "Totals favor categories with more rows. Average sales show what a typical product in that category sells.",
     "item_type_totals": {
-        "badge": "Top 7 SKU sets",
-        "subtitle": "Aggregate dollar volume is led by categories with more products.",
-        "rows": [
-            {"name": "Fruits and Vegetables", "value": 2_820_000, "display": "$2.82M"},
-            {"name": "Snack Foods", "value": 2_730_000, "display": "$2.73M"},
-            {"name": "Household", "value": 2_060_000, "display": "$2.06M"},
-            {"name": "Frozen Foods", "value": 1_830_000, "display": "$1.83M"},
-            {"name": "Dairy", "value": 1_520_000, "display": "$1.52M"},
-            {"name": "Canned", "value": 1_440_000, "display": "$1.44M"},
-            {"name": "Baking Goods", "value": 1_260_000, "display": "$1.26M"},
-        ],
+        "badge": f"Top {len(_totals)}",
+        "subtitle": "Item types with the largest total sales.",
+        "rows": _ranked(_totals),
     },
     "item_type_averages": {
         "badge": "Per-product mean",
-        "subtitle": "Starchy foods and seafood lead a typical product, even with fewer rows.",
-        "rows": [
-            {"name": "Starchy Foods", "value": 2374, "display": "$2,374"},
-            {"name": "Seafood", "value": 2326, "display": "$2,326"},
-            {"name": "Fruits and Vegetables", "value": 2289, "display": "$2,289"},
-            {"name": "Snack Foods", "value": 2277, "display": "$2,277"},
-            {"name": "Household", "value": 2256, "display": "$2,256"},
-            {"name": "Dairy", "value": 2233, "display": "$2,233"},
-            {"name": "Canned", "value": 2225, "display": "$2,225"},
-        ],
+        "subtitle": "Item types with the highest average sales per row.",
+        "rows": _ranked(_averages),
     },
-    "quality": {
-        "issues": [
-            {
-                "feature": "Item_Weight",
-                "badge": "17.2% Missing",
-                "headline": "1,463 missing",
-                "detail": "Some outlet inventory dumps skipped gram weights.",
-                "remediation": "Filled from the same item identifier in other outlets.",
-            },
-            {
-                "feature": "Outlet_Size",
-                "badge": "28.3% Missing",
-                "headline": "2,410 missing",
-                "detail": "Concentrated in OUT010, OUT017, and OUT045.",
-                "remediation": "Kept as its own category, Missing.",
-            },
-            {
-                "feature": "Item_Visibility",
-                "badge": "6.2% Zero",
-                "headline": "526 zero values",
-                "detail": "A stocked item should not have 0% shelf share.",
-                "remediation": "Zeros replaced with the item's mean visibility.",
-            },
-        ],
-        "note_title": "Structural non-random missingness",
-        "note": "Weight and size gaps belong to whole outlets, not to random items. The gaps follow how those stores reported data.",
-    },
+    "quality": _quality_block(_quality),
 }
 
 PREDICT_OPTIONS = {
     "model_name": "OLS Estimator",
-    "r_squared": 0.563,
+    "r_squared": _predict["r_squared"],
     "reference_year": 2024,
-    "fields": {
-        "Item_Type": {
-            "widget": "select",
-            "options": [
-                "Snack Foods",
-                "Fruits and Vegetables",
-                "Dairy",
-                "Frozen Foods",
-                "Household",
-                "Baking Goods",
-                "Meat",
-                "Canned",
-                "Health and Hygiene",
-                "Breads",
-                "Soft Drinks",
-                "Hard Drinks",
-            ],
-            "default": "Snack Foods",
-        },
-        "Item_Fat_Content": {"widget": "segmented", "options": ["Low Fat", "Regular"], "default": "Low Fat"},
-        "Item_Weight": {"widget": "number", "unit": "kg", "min": 4, "max": 25, "step": 0.05, "default": 12.85},
-        "Item_Visibility": {
-            "widget": "slider",
-            "min": 0,
-            "max": 0.35,
-            "step": 0.005,
-            "default": 0.045,
-            "hint": "Shelf share ratio",
-            "ticks": ["0.00 (Minimal)", "0.15 (Average: 0.066)", "0.35 (Primary endcap)"],
-        },
-        "Item_MRP": {
-            "widget": "number",
-            "min": 30,
-            "max": 270,
-            "step": 0.5,
-            "default": 185.5,
-            "badge": "High impact feature",
-            "help": "Historical dataset range: $31.29 to $266.88. Median: $143.01.",
-        },
-        "Outlet_Type": {
-            "widget": "segmented",
-            "options": ["Grocery Store", "Supermarket Type1", "Supermarket Type2", "Supermarket Type3"],
-            "default": "Supermarket Type1",
-        },
-        "Outlet_Size": {"widget": "segmented", "options": ["Small", "Medium", "High"], "default": "Medium"},
-        "Outlet_Location_Type": {"widget": "segmented", "options": ["Tier 1", "Tier 2", "Tier 3"], "default": "Tier 2"},
-        "Outlet_Establishment_Year": {
-            "widget": "number",
-            "min": 1985,
-            "max": 2009,
-            "step": 1,
-            "default": 1999,
-            "help": "Used for the store maturity readout.",
-        },
-    },
+    "fields": _predict_fields(),
 }
 
 MODEL = {
@@ -225,151 +367,72 @@ MODEL = {
     "updated": "Linear regression · train.csv",
     "title": "About the model",
     "subtitle": "How the regression was fit, how well it does, and what was cleaned before training.",
-    "validation_status": "Holdout 20%",
-    "diagnostics_note": "Held-out test slice (N = 1,705)",
+    "validation_status": f"Holdout {_model['holdout_fraction']:.0%}",
+    "diagnostics_note": f"Held-out test slice (N = {_model['holdout_rows']:,})",
     "setup": {
         "library": "Ordinary least squares",
         "algorithm": "Linear Regression",
         "algorithm_detail": "OLS",
-        "algorithm_note": "Closed-form ordinary least squares on the cleaned training rows.",
-        "training_records": "8,523 Records",
+        "algorithm_note": "Ordinary least squares fit on the prepared training rows.",
+        "training_records": f"{_model['rows']:,} Records",
         "training_note": "Source: train.csv. Target is Item_Outlet_Sales.",
         "target": "Item_Outlet_Sales",
-        "target_note": "Continuous sales in dollars for one item in one outlet.",
+        "target_note": "Sales column in train.csv.",
         "loss": "Residual Sum of Squares",
-        "loss_note": "Continuous inputs are scaled before the coefficients are fit.",
+        "loss_note": "Numeric inputs are standardized before the coefficients are fit.",
         "features": [
-            {"name": "Weight"},
-            {"name": "Fat Content"},
-            {"name": "Visibility"},
-            {"name": "Item Type"},
-            {"name": "MRP (Primary)", "primary": True},
-            {"name": "Outlet Size"},
-            {"name": "Location Tier"},
-            {"name": "Outlet Type"},
-            {"name": "Year Opened"},
+            {"name": name, **({"primary": True} if name == _model["largest_numeric_feature"] else {})}
+            for name in _model["features"]
         ],
         "excluded_badge": "Left out",
         "excluded": [
             {
-                "name": "Item_Identifier",
-                "detail": "1,559 unique keys",
-                "reason": "Item ids would memorize specific products instead of generalizing to a new one.",
-            },
-            {
-                "name": "Outlet_Identifier",
-                "detail": "10 stores",
-                "reason": "Store ids would memorize outlets. The model uses type, size, and tier instead.",
-            },
+                "name": item["name"],
+                "detail": f"{item['count']:,} unique keys" if item["name"] == "Item_Identifier" else f"{item['count']} stores",
+                "reason": "Not included in the fitted features.",
+            }
+            for item in _model["excluded"]
         ],
-        "exclusion_note": "Dropping the raw ids keeps the estimate about the product and the kind of store, not one historic outlet.",
+        "exclusion_note": "Item_Identifier and Outlet_Identifier are in the file and are not model features.",
     },
     "metrics": [
         {
             "label": "Coefficient of Determination",
-            "value": "0.563",
+            "value": f"{_fit['r_squared']:.3f}",
             "badge": "R²",
-            "tone": "positive",
-            "subtitle": "56.3% of variance explained",
-            "note": "A solid retail baseline from item and outlet attributes alone.",
+            "tone": "positive" if _fit["r_squared"] > 0 else "negative" if _fit["r_squared"] < 0 else "neutral",
+            "subtitle": f"{_fit['r_squared'] * 100:.1f}% of holdout variance explained",
+            "note": f"Holdout R² is {_fit['r_squared']:.3f}.",
         },
         {
             "label": "Mean Absolute Error (MAE)",
-            "value": "$764",
-            "badge": "Typical miss",
+            "value": _money(_fit["mae"]),
+            "badge": "MAE",
             "tone": "neutral",
-            "subtitle": "Average absolute error",
-            "note": "A typical prediction lands about $764 away from the recorded sales.",
+            "subtitle": "Average absolute error on the holdout",
+            "note": f"Holdout MAE is {_money(_fit['mae'])}.",
         },
         {
             "label": "Root Mean Squared Error (RMSE)",
-            "value": "$1,127",
-            "badge": "Tail sensitive",
-            "tone": "negative",
-            "subtitle": "Larger misses count more",
-            "note": "RMSE sits above MAE because the high-sales tail is harder to hit.",
+            "value": _money(_fit["rmse"]),
+            "badge": "RMSE",
+            "tone": "neutral",
+            "subtitle": f"{_fit['rmse'] / _fit['mae']:.2f} times MAE" if _fit["mae"] else "Holdout RMSE",
+            "note": f"Holdout RMSE is {_money(_fit['rmse'])}.",
         },
     ],
     "scatter": {
         "title": "Actual sales vs. predicted sales",
-        "subtitle": "Held-out rows, with a diagonal reference line.",
-        "axis_max": 8000,
-        "note": "Points near the diagonal are close calls. The high-sales tail spreads farther from the line.",
-        "points": [
-            {"actual": 400, "predicted": 700},
-            {"actual": 900, "predicted": 1100},
-            {"actual": 1400, "predicted": 1600},
-            {"actual": 1800, "predicted": 1700},
-            {"actual": 2200, "predicted": 2400},
-            {"actual": 2800, "predicted": 2600},
-            {"actual": 3400, "predicted": 3100},
-            {"actual": 4100, "predicted": 3600},
-            {"actual": 5200, "predicted": 4300},
-            {"actual": 6400, "predicted": 4800},
-            {"actual": 2100, "predicted": 2500},
-            {"actual": 3600, "predicted": 3900},
-        ],
+        "subtitle": f"Held-out rows (N = {_fit['holdout_rows']:,}).",
+        "axis_max": _fit["axis_max"],
+        "note": f"Holdout MAE is {_money(_fit['mae'])} and RMSE is {_money(_fit['rmse'])}.",
+        "points": _fit["points"],
     },
-    "coefficient_note": "Standardized coefficients. Longer bars pull the dollar estimate harder.",
-    "coefficients": [
-        {"name": "Item_MRP", "value": 978.40},
-        {"name": "Outlet_Type_Supermarket_Type3", "value": 612.20},
-        {"name": "Outlet_Type_Supermarket_Type1", "value": 284.10},
-        {"name": "Outlet_Location_Tier_2", "value": 36.50},
-        {"name": "Item_Weight", "value": 2.15},
-        {"name": "Outlet_Establishment_Year", "value": -1.80},
-        {"name": "Item_Visibility", "value": -42.80},
-        {"name": "Outlet_Type_Grocery_Store", "value": -834.60},
-    ],
-    "takeaways": [
-        {
-            "title": "Maximum signal: MRP",
-            "body": "Item price is the strongest numeric driver. Higher MRP lines up with higher sales.",
-        },
-        {
-            "title": "Store format splits the estimate",
-            "body": "Grocery stores pull the estimate down. Supermarket Type3 pushes it up.",
-        },
-        {
-            "title": "Weight and year barely move it",
-            "body": "Item weight and the year the store opened have coefficients near zero.",
-        },
-    ],
-    "scaling_note": "Continuous inputs are compared on a common scale.",
-    "significance": "MRP and outlet type dominate",
-    "cleaning_note": "Four cleaning steps before the fit",
-    "cleaning": [
-        {
-            "step": "01",
-            "kind": "Categorical",
-            "title": "Fat content normalization",
-            "problem": "The same idea was written as low fat, LF, Low Fat, reg, and Regular.",
-            "treatment": "Mapped to two labels: Low Fat and Regular.",
-            "result": "One pair of fat-content labels.",
-        },
-        {
-            "step": "02",
-            "kind": "Numeric zero",
-            "title": "Visibility zero imputation",
-            "problem": "526 products were recorded with visibility 0.00.",
-            "treatment": "Those zeros were treated as missing and filled with the item category's mean visibility.",
-            "result": "526 zero values replaced.",
-        },
-        {
-            "step": "03",
-            "kind": "Missing values",
-            "title": "Item weight matching",
-            "problem": "1,463 records had no weight.",
-            "treatment": "Filled from the same Item_Identifier where another outlet had recorded the weight.",
-            "result": "1,463 weights filled from sibling rows.",
-        },
-        {
-            "step": "04",
-            "kind": "Store nulls",
-            "title": "Outlet size handling",
-            "problem": "2,410 sizes were missing, mostly in OUT010, OUT017, and OUT045.",
-            "treatment": "Left as an explicit Missing category so the model can learn that pattern.",
-            "result": "Missing size kept as its own level.",
-        },
-    ],
+    "coefficient_note": "Numeric inputs are standardized. Category coefficients are relative to the dropped level.",
+    "coefficients": _shown_coefficients,
+    "takeaways": _takeaways(_model["coefficients"]),
+    "scaling_note": "Item weight, visibility, MRP, and establishment year are standardized.",
+    "significance": f"{_model['coefficients'][0]['name']} has the largest absolute coefficient.",
+    "cleaning_note": "Adjustments applied only while fitting",
+    "cleaning": _cleaning(_model),
 }
