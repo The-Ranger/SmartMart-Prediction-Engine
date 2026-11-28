@@ -31,6 +31,14 @@ class PageTests(unittest.TestCase):
                 self.assertEqual([e.value for e in at.exception], [])
 
 
+class ContentTests(unittest.TestCase):
+    def test_pages_show_no_store_codes(self):
+        import content
+
+        shown = json.dumps([content.HOME, content.EXPLORE, content.MODEL])
+        self.assertNotRegex(shown, r"OUT\d{3}")
+
+
 class PredictTests(unittest.TestCase):
     def setUp(self):
         self.at = AppTest.from_file(PREDICT, default_timeout=30).run()
@@ -49,7 +57,7 @@ class PredictTests(unittest.TestCase):
     def test_no_estimate_before_the_button_is_pressed(self):
         self.assertIn("Press <strong>Estimate sales</strong>", page_text(self.at))
 
-    def test_sends_store_profile_and_ratio_visibility(self):
+    def test_sends_store_inputs_and_ratio_visibility(self):
         opened = self.estimate(**self.reply())
         sent = json.loads(opened.call_args.args[0].data)
         self.assertEqual(sent["Outlet_Size"], "Medium")
@@ -64,6 +72,24 @@ class PredictTests(unittest.TestCase):
         self.assertEqual(len(self.at.error), 1)
         self.assertNotIn("$2,500", page_text(self.at))
 
+    def test_warns_only_for_stores_not_in_the_data(self):
+        def warnings():
+            return " ".join(w.value for w in self.at.warning)
+
+        self.assertEqual(warnings(), "")  # the default is a real store
+        self.at.number_input(key="predict_year").set_value(1990).run()
+        self.assertIn("opening year", warnings())
+        self.at.segmented_control(key="predict_outlet_size").set_value("High").run()
+        self.at.segmented_control(key="predict_tier").set_value("Tier 3").run()
+        self.at.number_input(key="predict_year").set_value(1987).run()
+        self.assertEqual(warnings(), "")  # Type1, High, Tier 3, 1987 exists
+        self.at.selectbox(key="predict_outlet_type").select("Supermarket Type3").run()
+        self.assertIn("type, size, and location", warnings())
+        opened = self.estimate(**self.reply())  # untested stores can still be estimated
+        sent = json.loads(opened.call_args.args[0].data)
+        self.assertEqual(sent["Outlet_Type"], "Supermarket Type3")
+        self.assertEqual(sent["Outlet_Size"], "High")
+
     def test_item_type_limits_category_and_fat(self):
         self.at.selectbox(key="predict_item_type").select("Household").run()
         self.assertEqual(self.at.session_state["predict_category"], "Non-Consumable")
@@ -74,10 +100,14 @@ class PredictTests(unittest.TestCase):
 
     def test_changed_inputs_are_flagged_and_reset_clears(self):
         self.estimate(**self.reply())
-        self.at.selectbox(key="predict_outlet").select("OUT010").run()
-        self.assertEqual(len(self.at.warning), 1)
+        self.at.number_input(key="predict_year").set_value(1987).run()
+        self.estimate(**self.reply())
+        self.at.selectbox(key="predict_outlet_type").select("Grocery Store").run()
+        self.assertTrue(any("Inputs have changed" in w.value for w in self.at.warning))
         self.button("Reset").click().run()
-        self.assertEqual(self.at.session_state["predict_outlet"], "OUT049")
+        self.assertEqual(self.at.session_state["predict_outlet_type"], "Supermarket Type1")
+        self.assertEqual(self.at.session_state["predict_year"], 1999)
+        self.assertEqual(len(self.at.warning), 0)
         self.assertNotIn("$2,500", page_text(self.at))
 
 

@@ -15,8 +15,11 @@ from dotenv import load_dotenv
 from api.rules import (
     DATA_YEAR,
     ITEM_TYPES,
+    OUTLET_SIZES,
+    OUTLET_TYPES,
     OUTLETS,
-    SIZE_FILLED_OUTLETS,
+    LOCATION_TIERS,
+    YEAR_RANGE,
     categories_for,
     fat_contents_for,
 )
@@ -33,7 +36,10 @@ DEFAULTS = {
     # The slider works in percent; the model expects a ratio between 0 and 1.
     "predict_visibility": round(NUMERIC["Item_Visibility"]["median"] * 100, 1),
     "predict_mrp": round(NUMERIC["Item_MRP"]["median"], 2),
-    "predict_outlet": "OUT049",
+    "predict_outlet_type": "Supermarket Type1",
+    "predict_outlet_size": "Medium",
+    "predict_tier": "Tier 1",
+    "predict_year": 1999,
 }
 
 load_dotenv(Path(__file__).resolve().parents[1] / ".env")
@@ -125,38 +131,50 @@ def _product_inputs() -> dict:
 
 def _store_inputs() -> dict:
     with st.container(border=True):
-        _section("Store", "One of the 10 stores in the data")
-        outlet = st.selectbox(
-            "Store profile",
-            list(OUTLETS),
-            format_func=_outlet_label,
-            key="predict_outlet",
+        _section("Store", "Any combination")
+        outlet_type = st.selectbox("Outlet type", OUTLET_TYPES, key="predict_outlet_type")
+        size = st.segmented_control(
+            "Outlet size", OUTLET_SIZES, key="predict_outlet_size", required=True, width="stretch"
         )
-        outlet_type, size, tier, year = OUTLETS[outlet]
-        size_note = "Not recorded; filled for training" if outlet in SIZE_FILLED_OUTLETS else ""
-        cells = "".join(
-            f"""
-            <div class="bm-stat">
-              <span class="bm-label">{esc(label)}</span>
-              <span class="bm-value">{esc(value)}</span>
-              <span class="bm-row-note">{esc(note)}</span>
-            </div>
-            """
-            for label, value, note in (
-                ("Outlet type", outlet_type, ""),
-                ("Outlet size", size, size_note),
-                ("Location", tier, ""),
-                ("Established", year, f"{DATA_YEAR - year} years old in {DATA_YEAR}"),
-            )
+        tier = st.segmented_control(
+            "Location tier", LOCATION_TIERS, key="predict_tier", required=True, width="stretch"
         )
-        st.html(f"<div class='bm-stat-grid' style='grid-template-columns:1fr 1fr;margin-top:0'>{cells}</div>")
-        st.caption(f"Store age is measured to {DATA_YEAR}, when the sales data was collected.")
+        year = st.number_input(
+            "Year established",
+            min_value=YEAR_RANGE[0],
+            max_value=YEAR_RANGE[1],
+            step=1,
+            key="predict_year",
+        )
+        st.caption(
+            f"{DATA_YEAR - year} years old in {DATA_YEAR}, when the sales data was collected."
+        )
+        _store_match(outlet_type, size, tier, year)
     return {
         "Outlet_Type": outlet_type,
         "Outlet_Size": size,
         "Outlet_Location_Type": tier,
         "Outlet_Establishment_Year": year,
     }
+
+
+def _store_match(outlet_type: str, size: str, tier: str, year: int) -> None:
+    """Say whether the chosen store exists in the training data."""
+    years = sorted(
+        store[3] for store in OUTLETS.values() if store[:3] == (outlet_type, size, tier)
+    )
+    if year in years:
+        st.caption("A store like this is in the training data.")
+    elif years:
+        st.warning(
+            "No store in the data has this opening year. Stores with this type, size, and "
+            f"location opened in {', '.join(map(str, years))}. The estimate is untested."
+        )
+    else:
+        st.warning(
+            "No store in the data has this type, size, and location. The estimate is "
+            "untested, and the typical range may not apply."
+        )
 
 
 def _choice(label: str, options: tuple, key: str, fixed_help: str) -> str:
@@ -173,11 +191,6 @@ def _choice(label: str, options: tuple, key: str, fixed_help: str) -> str:
     if locked:
         st.caption(fixed_help)
     return value
-
-
-def _outlet_label(outlet: str) -> str:
-    outlet_type, size, tier, _ = OUTLETS[outlet]
-    return f"{outlet} · {outlet_type} · {size} · {tier}"
 
 
 def _section(title: str, eyebrow: str) -> None:

@@ -44,6 +44,12 @@ def fat_contents_for(item_type, category):
     return FAT_CONTENTS
 
 
+OUTLET_TYPES = ("Grocery Store", "Supermarket Type1", "Supermarket Type2", "Supermarket Type3")
+OUTLET_SIZES = ("Small", "Medium", "High")
+LOCATION_TIERS = ("Tier 1", "Tier 2", "Tier 3")
+# Opening years covered by the training data.
+YEAR_RANGE = (1985, 2009)
+
 # The ten stores in train.csv: (type, size, location tier, year established).
 # OUT010, OUT017 and OUT045 have no size in the raw data. "Small" is the value
 # used for them during training.
@@ -59,4 +65,3 @@ OUTLETS = {
     "OUT046": ("Supermarket Type1", "Small", "Tier 1", 1997),
     "OUT049": ("Supermarket Type1", "Medium", "Tier 1", 1999),
 }
-SIZE_FILLED_OUTLETS = ("OUT010", "OUT017", "OUT045")

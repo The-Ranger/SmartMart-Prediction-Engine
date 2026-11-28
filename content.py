@@ -41,13 +41,11 @@ def _share(value: float, peak: float) -> str:
 
 
 def _gap_text(gaps: list[dict]) -> str:
-    parts = []
-    for gap in gaps:
-        if gap["missing"] == gap["total"]:
-            parts.append(f"{gap['outlet']} (every row)")
-        else:
-            parts.append(f"{gap['outlet']} ({gap['missing']:,} of {gap['total']:,})")
-    return ", ".join(parts)
+    """Describe where values are missing without listing store codes."""
+    stores = f"{len(gaps)} stores"
+    if all(gap["missing"] == gap["total"] for gap in gaps):
+        return f"every row for {stores}"
+    return f"some rows for {stores}"
 
 
 def _outlet_rows(rows: list[dict]) -> list[dict]:
@@ -55,14 +53,14 @@ def _outlet_rows(rows: list[dict]) -> list[dict]:
     built = []
     last = len(rows) - 1
     for index, row in enumerate(rows):
-        outlets = row["outlets"]
+        count = len(row["outlets"])
+        stores = f"{count} stores" if count > 1 else "1 store"
         if index == 0:
-            note, tone = f"Highest ({', '.join(outlets)})", "positive"
+            note, tone = f"Highest · {stores}", "positive"
         elif index == last:
-            note, tone = f"Lowest ({', '.join(outlets)})", "negative"
+            note, tone = f"Lowest · {stores}", "negative"
         else:
-            note = f"{len(outlets)} outlets" if len(outlets) > 1 else outlets[0]
-            tone = "primary"
+            note, tone = stores, "primary"
         built.append(
             {
                 "name": row["name"],
@@ -220,7 +218,7 @@ HOME = {
     "steps": [
         {
             "title": "Describe the item and store",
-            "body": "Enter the product type, fat content, weight, shelf visibility, and price, then pick one of the stores in the data.",
+            "body": "Enter the product type, fat content, weight, shelf visibility, and price, then choose the store's type, size, location, and opening year.",
         },
         {
             "title": "Boosted decision trees",

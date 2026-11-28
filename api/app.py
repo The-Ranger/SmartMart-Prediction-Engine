@@ -14,6 +14,10 @@ from rules import (
     FAT_CONTENTS,
     ITEM_CATEGORIES,
     ITEM_TYPES,
+    LOCATION_TIERS,
+    OUTLET_SIZES,
+    OUTLET_TYPES,
+    YEAR_RANGE,
     categories_for,
     fat_contents_for,
 )
@@ -33,14 +37,13 @@ NUMERIC_FIELDS = {
     'Item_Visibility': (0, 0.33),
     'Item_MRP': (31, 267),
 }
-YEAR_RANGE = (1985, 2009)
 
 CATEGORICAL_FIELDS = {
     'Item_Fat_Content': set(FAT_CONTENTS),
     'Item_Type': set(ITEM_TYPES),
-    'Outlet_Size': {'Small', 'Medium', 'High'},
-    'Outlet_Location_Type': {'Tier 1', 'Tier 2', 'Tier 3'},
-    'Outlet_Type': {'Grocery Store', 'Supermarket Type1', 'Supermarket Type2', 'Supermarket Type3'},
+    'Outlet_Size': set(OUTLET_SIZES),
+    'Outlet_Location_Type': set(LOCATION_TIERS),
+    'Outlet_Type': set(OUTLET_TYPES),
     'Item_Category': set(ITEM_CATEGORIES),
 }
 

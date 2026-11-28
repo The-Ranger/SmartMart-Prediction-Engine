@@ -40,7 +40,7 @@ branch. It is still Flask, with the same `/predict` route, request fields, and
 | The estimate button and result stay on screen while scrolling (wide screens) | The result was out of view after pressing the button on this long page. |
 | Item category and fat content follow the item type | Only Dairy has a category choice. Household, Health and Hygiene, Others, Hard Drinks, and dairy drinks are recorded only as Low Fat. |
 | Fruits and Vegetables keeps both fat content values | The data has 630 Low Fat and 602 Regular rows for it. The setting barely affects estimates. |
-| Replaced the four store inputs with a store profile list | The inputs allowed stores that do not exist. The list holds the 10 stores in the data. |
+| Store type, size, location, and year can be chosen in any combination, with a warning when no store in the data matches | Testing new combinations is useful, but those estimates cannot be checked against real sales. |
 | Removed the outlet size "Missing" | The API rejects it. Training filled the three blank stores with "Small". |
 | Store age is shown as of 2013 | It was measured to 2024. |
 | Visibility shows as a true percentage | A value of 0.054 displayed as "0.1%" instead of "5.4%". The API still receives a ratio. |
@@ -58,6 +58,7 @@ branch. It is still Flask, with the same `/predict` route, request fields, and
 | Establishment year as a feature | `Outlet_Age`, `Item_Category`, `MRP_Bins` described | These are the model's inputs. |
 | "Planned", "prototype", "in development", "raw" | Describes what was done | The work is complete. |
 | "How it works" described a linear equation and attribution | Describes boosted trees and the typical range | Matches what the site does. |
+| Store codes such as OUT027 on Explore and Model & About | Counts of stores | The codes mean nothing to a reader and are not model inputs. |
 | Team credits did not appear | Shown on Model & About | The content entry was missing. |
 | Sample estimate and preview charts | Regenerated from the model | They came from the old model. |
 
@@ -74,4 +75,4 @@ branch. It is still Flask, with the same `/predict` route, request fields, and
 
 ### Not changed
 
-- Explore page charts and figures.
+- Explore page charts and sales figures.
