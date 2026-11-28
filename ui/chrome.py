@@ -20,7 +20,7 @@ def render_header() -> None:
             <div class="bm-brand">
               {logo_img(32, "bm-brand-logo")}
               <span class="bm-brand-name">SmartMart Prediction Engine</span>
-              <span class="bm-badge"><span class="bm-dot"></span>Big Mart train.csv · 8,523 rows · raw</span>
+              <span class="bm-badge"><span class="bm-dot"></span>Big Mart train.csv · 8,523 rows</span>
             </div>
             """
         )
@@ -36,7 +36,7 @@ def render_footer() -> None:
     st.html(
         """
         <div class="bm-footer">
-          <span>Prototype · Linear regression model (in development) · Data: Kaggle Big Mart Sales</span>
+          <span>Gradient boosting model · Data: Kaggle Big Mart Sales</span>
           <span><strong>SmartMart Prediction Engine</strong> · Built by AI Experts Extreme (AIEE) · SAIT ARTI404</span>
         </div>
         """

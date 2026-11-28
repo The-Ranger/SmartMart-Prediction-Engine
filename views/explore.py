@@ -68,7 +68,7 @@ def _alignment(scatter: dict, outlets: dict) -> None:
             badge = f"r = {float(correlation):+.2f}" if isinstance(correlation, (int, float)) else correlation
             st.html(
                 f"""
-                <span class="bm-label">Continuous linear driver</span>
+                <span class="bm-label">Numeric driver</span>
                 <h3>Item price vs sales</h3>
                 <span class="bm-pill-neutral bm-pill">{esc(badge or "")}</span>
                 <p class="bm-lead" style="font-size:13px">{esc(scatter.get("subtitle") or "")}</p>
@@ -129,7 +129,7 @@ def _categories(data: dict) -> None:
 
 
 def _quality(quality: dict) -> None:
-    section_heading("04", "Data quality and missingness", "Issues found in the raw data, and how we plan to fix them")
+    section_heading("04", "Data quality and missingness", "Issues found in the raw data, and how they were handled before training")
     issues = quality.get("issues") or []
     if issues:
         quality_cards(issues)

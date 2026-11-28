@@ -348,66 +348,6 @@ button[data-testid="stBaseButton-secondary"] {
 .bm-amount.positive { color: var(--bm-secondary); }
 .bm-amount.negative { color: var(--bm-tertiary); }
 
-.bm-split {
-  position: relative;
-  height: 10px;
-  border-radius: 999px;
-  background: var(--bm-surface-low);
-  margin-top: 0.25rem;
-}
-
-.bm-split i {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  border-radius: 999px;
-}
-
-.bm-split i.pos {
-  left: 50%;
-  background: var(--bm-primary-container);
-}
-
-.bm-split i.neg {
-  right: 50%;
-  background: var(--bm-warm);
-}
-
-.bm-legend {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 0.6rem;
-  color: var(--bm-muted);
-  font-size: 12px;
-}
-
-.bm-legend i {
-  display: inline-block;
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 3px;
-  margin-right: 0.35rem;
-  vertical-align: -1px;
-}
-
-.bm-legend i.pos { background: var(--bm-primary-container); }
-.bm-legend i.neg { background: var(--bm-warm); }
-
-.bm-tick-row {
-  position: relative;
-  height: 1.1rem;
-  margin: -0.2rem 0.5rem 0.5rem;
-  color: var(--bm-muted);
-  font-size: 12px;
-}
-
-.bm-tick-row span {
-  position: absolute;
-  top: 0;
-  white-space: nowrap;
-}
-
 .bm-callout, .bm-alert {
   display: flex;
   gap: 0.75rem;
@@ -449,6 +389,17 @@ button[data-testid="stBaseButton-secondary"] {
   color: var(--bm-muted);
   font-size: 14px;
   line-height: 22px;
+}
+
+/* Predict page: keep the estimate in view while scrolling the long form. */
+@media (min-width: 641px) {
+  [data-testid="stColumn"]:has(.st-key-bm-result) {
+    position: sticky;
+    top: 4rem;
+    align-self: flex-start;
+    max-height: calc(100vh - 5rem);
+    overflow-y: auto;
+  }
 }
 
 .bm-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }

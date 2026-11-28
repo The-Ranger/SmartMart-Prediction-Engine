@@ -1,3 +1,0 @@
-2026-11-24 10:54:43,439:WARNING:C:\Users\yosse\Desktop\School\SAIT\SmartMart Prediction Engine\.venv\Lib\site-packages\sklearn\utils\validation.py:2823: UserWarning: X has feature names, but GradientBoostingRegressor was fitted without feature names
-  warnings.warn(
-

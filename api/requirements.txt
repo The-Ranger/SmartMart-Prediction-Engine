@@ -1,0 +1,6 @@
+flask>=3.0
+pandas>=2.2
+# 4.0 is a pre-release, so the exact version is pinned. It brings in joblib.
+pycaret==4.0.0a8
+# Must match the version the model file was saved with.
+scikit-learn==1.9.1

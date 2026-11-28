@@ -21,8 +21,6 @@ _predict = _data["predict_options"]
 _model = _data["model"]
 _fit = _data["actual_vs_predicted"]
 
-_NUMERIC = {"Item_Weight", "Item_Visibility", "Item_MRP", "Outlet_Establishment_Year"}
-
 
 def _money(value: float, *, approx: bool = False) -> str:
     number = abs(float(value))
@@ -97,7 +95,7 @@ def _quality_block(quality: dict) -> dict:
                 "badge": f"{quality['weight_missing'] / rows:.1%} Missing",
                 "headline": f"{quality['weight_missing']:,} missing",
                 "detail": f"Missing in {where}.",
-                "remediation": "The model fill uses the median weight of the same Item_Identifier.",
+                "remediation": "Filled with the mean weight of the same product, then the overall median.",
             }
         )
         notes.append(f"Item weight is missing in {where}.")
@@ -109,7 +107,7 @@ def _quality_block(quality: dict) -> dict:
                 "badge": f"{quality['size_missing'] / rows:.1%} Missing",
                 "headline": f"{quality['size_missing']:,} missing",
                 "detail": f"Missing in {where}.",
-                "remediation": "The model keeps the blank size as its own level, Missing.",
+                "remediation": "Filled with the most common size for the same store type.",
             }
         )
         notes.append(f"Outlet size is missing in {where}.")
@@ -120,7 +118,7 @@ def _quality_block(quality: dict) -> dict:
                 "badge": f"{quality['visibility_zeros'] / rows:.1%} Zero",
                 "headline": f"{quality['visibility_zeros']:,} zero values",
                 "detail": f"{quality['visibility_zeros']:,} of {rows:,} rows have visibility 0.",
-                "remediation": "The zeros are left as recorded. The model is fit with them.",
+                "remediation": "Kept as recorded, and flagged with an added Visibility_Zero input.",
             }
         )
     return {
@@ -131,154 +129,84 @@ def _quality_block(quality: dict) -> dict:
 
 
 def _cleaning(model: dict) -> list[dict]:
-    steps = []
-    labels = model["fat_labels"]
-    if labels:
-        mapped = sum(item["count"] for item in labels if item["mapped_to"])
-        parts = []
-        for item in labels:
-            if item["mapped_to"]:
-                parts.append(f"{item['label']} ({item['count']:,}) maps to {item['mapped_to']}")
-            else:
-                parts.append(f"{item['label']} ({item['count']:,}) is left unchanged")
-        steps.append(
-            {
-                "kind": "Categorical",
-                "title": "Fat content labels",
-                "problem": f"{sum(item['count'] for item in labels):,} rows use a label other than Low Fat or Regular.",
-                "treatment": ". ".join(parts) + ".",
-                "result": f"{mapped:,} labels mapped before the fit.",
-            }
-        )
-    if model["visibility_zeros"]:
-        steps.append(
-            {
-                "kind": "Numeric zero",
-                "title": "Visibility zeros",
-                "problem": f"{model['visibility_zeros']:,} rows have visibility 0.",
-                "treatment": "No replacement. The recorded zero is the model input.",
-                "result": f"{model['visibility_zeros']:,} zero values kept.",
-            }
-        )
-    if model["weight_missing"]:
-        steps.append(
-            {
-                "kind": "Missing values",
-                "title": "Item weight",
-                "problem": f"{model['weight_missing']:,} rows have no weight.",
-                "treatment": "Filled with the median weight of the same Item_Identifier, then the overall median.",
-                "result": f"{model['weight_missing']:,} weights filled before the fit.",
-            }
-        )
-    if model["size_missing"]:
-        steps.append(
-            {
-                "kind": "Store nulls",
-                "title": "Outlet size",
-                "problem": f"{model['size_missing']:,} sizes are missing: {_gap_text(model['size_gaps'])}.",
-                "treatment": "Blank size is kept as the level Missing.",
-                "result": "Missing size is its own coefficient level.",
-            }
-        )
+    labels = [item for item in model["fat_labels"] if item["mapped_to"]]
+    mapped = sum(item["count"] for item in labels)
+    steps = [
+        {
+            "kind": "Categorical",
+            "title": "Fat content labels",
+            "problem": f"{mapped:,} rows use LF, low fat, or reg.",
+            "treatment": ". ".join(
+                f"{item['label']} ({item['count']:,}) mapped to {item['mapped_to']}" for item in labels
+            ) + ".",
+            "result": "Two values remain: Low Fat and Regular.",
+        },
+        {
+            "kind": "Missing values",
+            "title": "Item weight",
+            "problem": f"{model['weight_missing']:,} rows have no weight.",
+            "treatment": "Filled with the mean weight of the same Item_Identifier, then the overall median.",
+            "result": f"{model['weight_missing']:,} weights filled.",
+        },
+        {
+            "kind": "Missing values",
+            "title": "Outlet size",
+            "problem": f"{model['size_missing']:,} sizes are missing: {_gap_text(model['size_gaps'])}.",
+            "treatment": "Filled with the most common size for the same Outlet_Type.",
+            "result": "All three affected stores were filled as Small.",
+        },
+        {
+            "kind": "Numeric zero",
+            "title": "Visibility zeros",
+            "problem": f"{model['visibility_zeros']:,} rows have visibility 0.",
+            "treatment": "The zero is kept and a Visibility_Zero flag is added.",
+            "result": f"{model['visibility_zeros']:,} rows flagged.",
+        },
+        {
+            "kind": "New inputs",
+            "title": "Engineered features",
+            "problem": "Some useful signals are not columns in the raw file.",
+            "treatment": (
+                "Outlet_Age is 2013 minus the establishment year. Item_Category comes from the "
+                "item ID prefix. MRP_Bins groups price into four bands."
+            ),
+            "result": "Outlet_Age replaces the establishment year.",
+        },
+    ]
     for index, step in enumerate(steps, start=1):
         step["step"] = f"{index:02d}"
     return steps
 
 
-def _takeaways(coefficients: list[dict]) -> list[dict]:
-    top = coefficients[0]
-    if top["name"] in _NUMERIC:
-        body = f"Largest absolute coefficient ({top['value']:+.2f}) on a standardized input."
-    else:
-        body = (
-            f"Largest absolute coefficient ({top['value']:+.2f}), "
-            "relative to the dropped category level."
-        )
-    points = [{"title": top["name"], "body": body}]
-    numeric = [row for row in coefficients if row["name"] in _NUMERIC]
-    if numeric:
-        quiet = min(numeric, key=lambda row: abs(row["value"]))
-        if quiet["name"] != top["name"]:
-            points.append(
-                {
-                    "title": quiet["name"],
-                    "body": f"Smallest absolute numeric coefficient ({quiet['value']:+.2f}).",
-                }
-            )
-    return points
-
-
-def _predict_fields() -> dict:
-    fields = _predict["fields"]
-    visibility = fields["Item_Visibility"]
-    price = fields["Item_MRP"]
-    year = fields["Outlet_Establishment_Year"]
-    return {
-        "Item_Category": {
-            "widget": "segmented",
-            "options": ["Food", "Drinks", "Non-Consumable"],
-            "default": "Food",
-        },
-        "Item_Type": {"widget": "select", **fields["Item_Type"]},
-        "Item_Fat_Content": {"widget": "segmented", **fields["Item_Fat_Content"]},
-        "Item_Weight": {"widget": "number", "unit": "kg", "step": 0.01, **fields["Item_Weight"]},
-        "Item_Visibility": {
-            "widget": "slider",
-            "step": 0.001,
-            "hint": "Shelf share ratio",
-            "min": visibility["min"],
-            "max": visibility["max"],
-            "default": visibility["default"],
-            "ticks": [
-                f"{visibility['min']:.2f}",
-                f"{visibility['mean']:.3f} mean",
-                f"{visibility['max']:.2f}",
-            ],
-        },
-        "Item_MRP": {
-            "widget": "number",
-            "step": 0.01,
-            "min": price["min"],
-            "max": price["max"],
-            "default": price["default"],
-            "badge": "Largest numeric coefficient"
-            if _predict["largest_numeric_feature"] == "Item_MRP"
-            else "",
-            "help": (
-                f"Observed range {_money(price['min'])} to {_money(price['max'])}. "
-                f"Median {_money(price['default'])}."
-            ),
-        },
-        "Outlet_Type": {"widget": "segmented", **fields["Outlet_Type"]},
-        "Outlet_Size": {"widget": "segmented", **fields["Outlet_Size"]},
-        "Outlet_Location_Type": {"widget": "segmented", **fields["Outlet_Location_Type"]},
-        "Outlet_Establishment_Year": {
-            "widget": "number",
-            "step": 1,
-            "help": "Used for the store maturity readout.",
-            "min": year["min"],
-            "max": year["max"],
-            "default": year["default"],
-        },
-    }
+def _importance_rows(importances: list[dict]) -> list[dict]:
+    return [
+        {
+            "name": row["name"],
+            "value": row["value"],
+            "display": "<0.1%" if row["value"] < 0.001 else f"{row['value']:.1%}",
+        }
+        for row in importances
+    ]
 
 
 _r2 = _home["r_squared"]
 _outlet_rows = _outlet_rows(_outlets)
-_shown_coefficients = _model["coefficients"][:12]
+_importances = _importance_rows(_model["importances"])
+_share_of = {row["name"]: row["value"] for row in _model["importances"]}
+_store_share = _share_of["Outlet_Type"] + _share_of["Outlet_Size"] + _share_of["Outlet_Age"]
 
 HOME = {
     "hero_eyebrow": "Regression Analytics Platform",
     "hero_subtitle": (
-        "Pick a product and a store, get a sales estimate powered by linear regression on "
-        f"{_home['rows']:,} historical records."
+        "Pick a product and a store, get a sales estimate from a gradient boosting model "
+        f"built on {_home['rows']:,} historical records."
     ),
     "stats": [
         {"label": "Target Variable", "value": "Item_Outlet_Sales ($)"},
-        {"label": "Training Set", "value": f"{_home['rows']:,} Rows ({_home['products']:,} Products)"},
-        {"label": "Algorithm", "value": "Multivariate OLS"},
+        {"label": "Dataset", "value": f"{_home['rows']:,} Rows ({_home['products']:,} Products)"},
+        {"label": "Algorithm", "value": "Gradient Boosting"},
         {
-            "label": "Validation Fit",
+            "label": "Test Fit",
             "value": f"R²: {_r2:.2f}",
             "tone": "positive" if _r2 > 0 else "negative" if _r2 < 0 else "neutral",
         },
@@ -291,16 +219,19 @@ HOME = {
     "model_preview": {"rmse_label": f"RMSE: {_home['rmse']:,.0f}", "points": _home["preview_points"]},
     "steps": [
         {
-            "title": "Input Parameters",
-            "body": "Supply item specifics (MRP, visibility, fat content, item type) and outlet attributes (tier, size, type, establishment year).",
+            "title": "Describe the item and store",
+            "body": "Enter the product type, fat content, weight, shelf visibility, and price, then pick one of the stores in the data.",
         },
         {
-            "title": "Regression Weights",
-            "body": "A multivariate linear equation evaluates the trained feature coefficients, including encoded store attributes.",
+            "title": "Boosted decision trees",
+            "body": (
+                f"{_model['trees']} small decision trees add up to the estimate. In training, each "
+                "new tree was built to correct the errors left by the ones before it."
+            ),
         },
         {
-            "title": "Attribution and Output",
-            "body": "A dollar sales forecast, with a confidence interval and the features that raised or lowered it.",
+            "title": "Estimate and range",
+            "body": "A dollar sales estimate, with the range that held 90% of actual sales for similar estimates in testing.",
         },
     ],
 }
@@ -361,44 +292,62 @@ EXPLORE = {
 }
 
 PREDICT_OPTIONS = {
-    "model_name": "OLS Estimator",
-    "r_squared": _predict["r_squared"],
-    "reference_year": 2024,
-    "fields": _predict_fields(),
+    "model_name": "Gradient Boosting Regressor",
+    "r_squared": _fit["r_squared"],
+    "mean_sales": _home["mean"],
+    "numeric": _predict,
 }
 
 MODEL = {
     "eyebrow": "Production model spec",
-    "updated": "Linear regression · train.csv",
+    "updated": "Gradient boosting · train.csv",
     "title": "About the model",
-    "subtitle": "How the regression was fit, how well it does, and what was cleaned before training.",
+    "subtitle": "How the model was trained, how well it does, and how the data was prepared.",
     "validation_status": f"Holdout {_model['holdout_fraction']:.0%}",
     "diagnostics_note": f"Held-out test slice (N = {_model['holdout_rows']:,})",
     "setup": {
-        "library": "Ordinary least squares",
-        "algorithm": "Linear Regression",
-        "algorithm_detail": "OLS",
-        "algorithm_note": "Ordinary least squares fit on the prepared training rows.",
-        "training_records": f"{_model['rows']:,} Records",
-        "training_note": "Source: train.csv. Target is Item_Outlet_Sales.",
+        "library": "scikit-learn",
+        "algorithm": "Gradient Boosting Regressor",
+        "algorithm_note": (
+            f"{_model['trees']} trees, depth {_model['max_depth']}, learning rate "
+            f"{_model['learning_rate']}. Chosen over linear regression (test R² 0.578) "
+            "and random forest (0.560)."
+        ),
+        "training_records": f"{_model['train_rows']:,} Records",
+        "training_note": (
+            f"80% of the {_model['rows']:,} rows in train.csv, random seed 42. "
+            f"The other {_model['holdout_rows']:,} rows are for testing."
+        ),
         "target": "Item_Outlet_Sales",
         "target_note": "Sales column in train.csv.",
-        "loss": "Residual Sum of Squares",
-        "loss_note": "Numeric inputs are standardized before the coefficients are fit.",
+        "loss": "Squared error",
+        "loss_note": (
+            "Numbers are standardized and categories one-hot encoded, giving "
+            f"{_model['encoded_columns']} columns."
+        ),
         "features": [
-            {"name": name, **({"primary": True} if name == _model["largest_numeric_feature"] else {})}
+            {"name": name, **({"primary": True} if name == "Item_MRP" else {})}
             for name in _model["features"]
         ],
         "excluded_badge": "Left out",
         "excluded": [
             {
-                "name": item["name"],
-                "detail": f"{item['count']:,} unique keys" if item["name"] == "Item_Identifier" else f"{item['count']} stores",
-                "reason": "Not included in the fitted features.",
-            }
-            for item in _model["excluded"]
+                "name": "Item_Identifier",
+                "detail": f"{_model['products']:,} unique keys",
+                "reason": "Only its two-letter prefix is used, to set Item_Category.",
+            },
+            {
+                "name": "Outlet_Identifier",
+                "detail": f"{_model['outlets']} stores",
+                "reason": "Stores are described by their type, size, location, and age.",
+            },
+            {
+                "name": "Outlet_Establishment_Year",
+                "detail": "Replaced",
+                "reason": "The model uses Outlet_Age instead.",
+            },
         ],
-        "exclusion_note": "Item_Identifier and Outlet_Identifier are in the file and are not model features.",
+        "exclusion_note": "An ID only labels a row. The model learns from the attributes behind it.",
     },
     "metrics": [
         {
@@ -422,7 +371,7 @@ MODEL = {
             "value": _money(_fit["rmse"]),
             "badge": "RMSE",
             "tone": "neutral",
-            "subtitle": f"{_fit['rmse'] / _fit['mae']:.2f} times MAE" if _fit["mae"] else "Holdout RMSE",
+            "subtitle": f"{_fit['rmse'] / _fit['mae']:.2f} times MAE",
             "note": f"Holdout RMSE is {_money(_fit['rmse'])}.",
         },
     ],
@@ -430,14 +379,29 @@ MODEL = {
         "title": "Actual sales vs. predicted sales",
         "subtitle": f"Held-out rows (N = {_fit['holdout_rows']:,}).",
         "axis_max": _fit["axis_max"],
-        "note": f"Holdout MAE is {_money(_fit['mae'])} and RMSE is {_money(_fit['rmse'])}.",
+        "note": "Errors grow with the size of the estimate, so higher estimates have wider ranges.",
         "points": _fit["points"],
     },
-    "coefficient_note": "Numeric inputs are standardized. Category coefficients are relative to the dropped level.",
-    "coefficients": _shown_coefficients,
-    "takeaways": _takeaways(_model["coefficients"]),
-    "scaling_note": "Item weight, visibility, MRP, and establishment year are standardized.",
-    "significance": f"{_model['coefficients'][0]['name']} has the largest absolute coefficient.",
-    "cleaning_note": "Adjustments applied only while fitting",
+    "importance_note": (
+        "Share of the model's error reduction credited to each input. It shows how much an input "
+        "matters, not whether it raises or lowers sales."
+    ),
+    "importances": _importances,
+    "takeaways": [
+        {"title": "Item price", "body": f"Item_MRP carries {_share_of['Item_MRP']:.0%} of the importance."},
+        {"title": "The store", "body": f"Store type, size, and age add up to {_store_share:.0%}."},
+        {
+            "title": "Fat content and item type",
+            "body": "Each carries less than 1%, so changing them barely moves an estimate.",
+        },
+    ],
+    "cleaning_note": "Applied before training",
     "cleaning": _cleaning(_model),
+    "about": {
+        "course": "SAIT ARTI404",
+        "title": "About this project",
+        "team": "AI Experts Extreme (AIEE)",
+        "members": ["Haylegebrel Gashaw", "Youssef Ghaly", "Carl Forrest"],
+        "dataset": "Kaggle Big Mart Sales",
+    },
 }

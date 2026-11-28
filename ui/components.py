@@ -6,7 +6,7 @@ from typing import Any
 
 import streamlit as st
 
-from ui.format import esc, money, signed_money, signed_number, text
+from ui.format import esc, money, text
 
 
 def section_heading(index: str, title: str, aside: str = "") -> None:
@@ -94,65 +94,6 @@ def ranked_rows(rows: list[dict[str, Any]], *, tone: str = "primary", as_money: 
     st.html("".join(blocks))
 
 
-def contribution_rows(rows: list[dict[str, Any]]) -> None:
-    if not rows:
-        return
-    peak = max(abs(float(row.get("value") or 0)) for row in rows) or 1
-    blocks = []
-    for row in rows:
-        value = float(row.get("value") or 0)
-        tone = "positive" if value > 0 else "negative" if value < 0 else "neutral"
-        width = max(2, min(100, abs(value) / peak * 100))
-        shown = row.get("display") or signed_money(value)
-        note = row.get("note")
-        note_html = f"<div class='bm-row-note'>{esc(note)}</div>" if note else ""
-        blocks.append(
-            f"""
-            <div style="margin-bottom:0.85rem">
-              <div style="display:flex;justify-content:space-between;gap:0.75rem">
-                <span class="bm-row-name">{esc(row.get("label"))}</span>
-                <span class="bm-amount {tone}">{esc(shown)}</span>
-              </div>
-              <div class="bm-track {tone}"><span style="width:{width:.1f}%"></span></div>
-              {note_html}
-            </div>
-            """
-        )
-    st.html("".join(blocks))
-
-
-def coefficient_rows(rows: list[dict[str, Any]]) -> None:
-    if not rows:
-        st.caption("No coefficients to show.")
-        return
-    peak = max(abs(float(row.get("value") or 0)) for row in rows) or 1
-    blocks = [
-        """
-        <div class="bm-legend">
-          <span><i class="pos"></i>Raises the estimate</span>
-          <span><i class="neg"></i>Lowers the estimate</span>
-        </div>
-        """
-    ]
-    for row in rows:
-        value = float(row.get("value") or 0)
-        width = max(1, min(50, abs(value) / peak * 50))
-        side = "pos" if value >= 0 else "neg"
-        shown = row.get("display") or signed_number(value)
-        blocks.append(
-            f"""
-            <div style="margin-bottom:0.7rem">
-              <div style="display:flex;justify-content:space-between;gap:0.75rem">
-                <span class="bm-row-name">{esc(row.get("name"))}</span>
-                <span class="bm-amount">{esc(shown)}</span>
-              </div>
-              <div class="bm-split"><i class="{side}" style="width:{width:.1f}%"></i></div>
-            </div>
-            """
-        )
-    st.html("".join(blocks))
-
-
 def quality_cards(issues: list[dict[str, Any]]) -> None:
     cards = []
     for issue in issues:
@@ -166,7 +107,7 @@ def quality_cards(issues: list[dict[str, Any]]) -> None:
               <div class="bm-metric" style="font-size:24px">{esc(issue.get("headline"))}</div>
               <p class="bm-lead" style="font-size:13px">{esc(issue.get("detail"))}</p>
               <div class="bm-mini">
-                <span class="bm-label">Planned fix</span>
+                <span class="bm-label">How it was handled</span>
                 <span class="bm-value">{esc(issue.get("remediation"))}</span>
               </div>
             </div>
@@ -191,14 +132,14 @@ def cleaning_cards(steps: list[dict[str, Any]]) -> None:
                 <span class="bm-value" style="font-weight:500">{esc(step.get("problem"))}</span>
               </div>
               <div class="bm-mini" style="margin-top:0.45rem">
-                <span class="bm-label">Planned treatment</span>
+                <span class="bm-label">Treatment</span>
                 <span class="bm-value" style="font-weight:500">{esc(step.get("treatment"))}</span>
               </div>
               <div class="bm-row-note" style="margin-top:0.6rem">{esc(step.get("result"))}</div>
             </div>
             """
         )
-    st.html(f"<div class='bm-clean-grid bm-cols-4'>{''.join(cards)}</div>")
+    st.html(f"<div class='bm-clean-grid bm-cols-3'>{''.join(cards)}</div>")
 
 
 def metric_tiles(metrics: list[dict[str, Any]]) -> None:

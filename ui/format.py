@@ -48,14 +48,6 @@ def signed_money(value: object) -> str:
     return money(0)
 
 
-def signed_number(value: object, digits: int = 2) -> str:
-    if isinstance(value, str):
-        return value
-    if value is None:
-        return "—"
-    return f"{float(value):+,.{digits}f}"
-
-
 def compact_count(value: object) -> str:
     if isinstance(value, str):
         return value

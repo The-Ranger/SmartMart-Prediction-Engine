@@ -1,4 +1,4 @@
-"""Model & About page: fit, coefficients, planned cleaning, and project credits."""
+"""Model & About page: setup, fit, feature importance, data preparation, and credits."""
 
 import streamlit as st
 
@@ -7,10 +7,10 @@ from ui import charts
 from ui.components import (
     callout,
     cleaning_cards,
-    coefficient_rows,
     feature_chips,
     metric_tiles,
     missing,
+    ranked_rows,
     section_heading,
 )
 from ui.format import esc
@@ -22,7 +22,7 @@ def render() -> None:
     with st.container(border=True):
         st.html(
             f"""
-            <span class="bm-kicker"><span class="bm-dot bm-dot-primary"></span>{esc(data.get("eyebrow") or "Prototype model")}</span>
+            <span class="bm-kicker"><span class="bm-dot bm-dot-primary"></span>{esc(data.get("eyebrow") or "Model")}</span>
             <span class="bm-row-note">{esc(data.get("updated") or "")}</span>
             <h1>{esc(data.get("title") or "About the model")}</h1>
             <p class="bm-lead">{esc(data.get("subtitle") or "")}</p>
@@ -39,7 +39,7 @@ def render() -> None:
 
 
 def _setup(setup: dict) -> None:
-    section_heading("01", "Setup and specifications", setup.get("library") or "OLS formulation")
+    section_heading("01", "Setup and specifications", setup.get("library") or "Model setup")
     if not setup:
         missing("The model setup")
         return
@@ -47,10 +47,10 @@ def _setup(setup: dict) -> None:
     with left:
         with st.container(border=True):
             tiles = [
-                ("Algorithm", f"{setup.get('algorithm', '—')} ({setup.get('algorithm_detail', '')})", setup.get("algorithm_note")),
+                ("Algorithm", setup.get("algorithm"), setup.get("algorithm_note")),
                 ("Training dataset", setup.get("training_records"), setup.get("training_note")),
                 ("Target variable", setup.get("target"), setup.get("target_note")),
-                ("Loss minimization", setup.get("loss"), setup.get("loss_note")),
+                ("Loss function", setup.get("loss"), setup.get("loss_note")),
             ]
             cells = "".join(
                 f"""
@@ -102,35 +102,26 @@ def _diagnostics(data: dict) -> None:
 
 
 def _influence(data: dict) -> None:
-    section_heading("03", "What the model leans on", "Standardised coefficients")
+    section_heading("03", "What the model leans on", "Feature importance")
     left, right = st.columns([1.3, 1])
     with left:
         with st.container(border=True):
-            if data.get("coefficient_note"):
-                st.caption(data["coefficient_note"])
-            coefficient_rows(data.get("coefficients") or [])
+            if data.get("importance_note"):
+                st.caption(data["importance_note"])
+            ranked_rows(data.get("importances") or [], as_money=False)
     with right:
         with st.container(border=True):
-            st.subheader("Key weighting takeaways")
+            st.subheader("Key takeaways")
             takeaways = data.get("takeaways") or []
             if not takeaways:
-                missing("Coefficient takeaways")
+                missing("Importance takeaways")
             for item in takeaways:
                 st.markdown(f"**{item.get('title', '')}**")
                 st.caption(item.get("body") or "")
-        if data.get("scaling_note") or data.get("significance"):
-            st.html(
-                f"""
-                <div class="bm-mini">
-                  <span class="bm-value">{esc(data.get("scaling_note") or "")}</span>
-                  <span class="bm-pill">{esc(data.get("significance") or "")}</span>
-                </div>
-                """
-            )
 
 
 def _cleaning(data: dict) -> None:
-    section_heading("04", "Planned cleaning before training", data.get("cleaning_note") or "")
+    section_heading("04", "Data preparation", data.get("cleaning_note") or "")
     steps = data.get("cleaning") or []
     if steps:
         cleaning_cards(steps)

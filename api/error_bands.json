@@ -1,0 +1,35 @@
+{
+  "coverage": 0.9,
+  "bands": [
+    {
+      "below": 1000,
+      "rows": 432,
+      "low_error": -508.55,
+      "high_error": 537.78
+    },
+    {
+      "below": 2000,
+      "rows": 443,
+      "low_error": -1108.91,
+      "high_error": 1336.86
+    },
+    {
+      "below": 3000,
+      "rows": 378,
+      "low_error": -1543.09,
+      "high_error": 1810.33
+    },
+    {
+      "below": 4000,
+      "rows": 310,
+      "low_error": -2234.44,
+      "high_error": 2612.73
+    },
+    {
+      "below": null,
+      "rows": 142,
+      "low_error": -2929.92,
+      "high_error": 2909.33
+    }
+  ]
+}

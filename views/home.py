@@ -63,7 +63,7 @@ def render() -> None:
         _destination_card(
             "03 / Benchmark",
             "About the Model",
-            "How the regression was fit and how well it does, including the coefficients and the planned cleaning steps.",
+            "How the model was trained and how well it does, including feature importance and data preparation.",
             "See the model",
             "views/model.py",
             data.get("model_preview"),
@@ -72,7 +72,7 @@ def render() -> None:
 
     with st.container(border=True):
         st.subheader("How it works")
-        st.caption("Product and store details go in. The model turns them into a dollar estimate and a short explanation of what moved it.")
+        st.caption("Product and store details go in. The model turns them into a dollar estimate and a typical range.")
         flow_steps(data.get("steps") or [])
 
 
