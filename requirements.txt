@@ -1,0 +1,7 @@
+flask>=3.0
+werkzeug>=3.0
+pandas>=2.2
+# PyCaret 4.0 is a pre-release (provides top-level `load_model`), so pin the exact version.
+pycaret==4.0.0a8
+# Must match the version used to save gbr_item_sales.pkl.
+scikit-learn==1.9.1
