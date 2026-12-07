@@ -25,11 +25,11 @@ _fit = _data["actual_vs_predicted"]
 def _money(value: float, *, approx: bool = False) -> str:
     number = abs(float(value))
     if number >= 1_000_000:
-        body = f"${number / 1_000_000:.2f}M"
+        body = f"₹{number / 1_000_000:.2f}M"
     elif number >= 100:
-        body = f"${number:,.0f}"
+        body = f"₹{number:,.0f}"
     else:
-        body = f"${number:,.2f}"
+        body = f"₹{number:,.2f}"
     return f"~{body}" if approx else body
 
 
@@ -200,7 +200,7 @@ HOME = {
         f"built on {_home['rows']:,} historical records."
     ),
     "stats": [
-        {"label": "Target Variable", "value": "Item_Outlet_Sales ($)"},
+        {"label": "Target Variable", "value": "Item_Outlet_Sales (₹)"},
         {"label": "Dataset", "value": f"{_home['rows']:,} Rows ({_home['products']:,} Products)"},
         {"label": "Algorithm", "value": "Gradient Boosting"},
         {

@@ -26,11 +26,11 @@ def money(value: object, *, approx: bool = False) -> str:
     sign = "-" if number < 0 else ""
     magnitude = abs(number)
     if magnitude >= 1_000_000:
-        body = f"${magnitude / 1_000_000:.2f}M"
+        body = f"₹{magnitude / 1_000_000:.2f}M"
     elif magnitude >= 100 and abs(magnitude - round(magnitude)) < 0.005:
-        body = f"${magnitude:,.0f}"
+        body = f"₹{magnitude:,.0f}"
     else:
-        body = f"${magnitude:,.2f}"
+        body = f"₹{magnitude:,.2f}"
     prefix = "~" if approx else ""
     return f"{prefix}{sign}{body}"
 

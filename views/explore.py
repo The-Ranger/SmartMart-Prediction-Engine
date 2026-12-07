@@ -36,7 +36,7 @@ def render() -> None:
 
 
 def _sales_shape(shape: dict) -> None:
-    section_heading("01", "How much does each item sell?", "Each bar counts how many product–store pairs sold within that $500 range")
+    section_heading("01", "How much does each item sell?", "Each bar counts how many product–store pairs sold within that ₹500 range")
     with st.container(border=True):
         if not shape:
             missing("The sales distribution")
@@ -77,7 +77,7 @@ def _alignment(scatter: dict, outlets: dict) -> None:
             points = scatter.get("points") or []
             if points:
                 st.altair_chart(
-                    charts.scatter(points, x="mrp", y="sales", x_title="Item price, MRP ($)", y_title="Sales per item per store ($)"),
+                    charts.scatter(points, x="mrp", y="sales", x_title="Item price, MRP (₹)", y_title="Sales per item per store (₹)"),
                     use_container_width=True,
                 )
             else:

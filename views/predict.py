@@ -109,7 +109,7 @@ def _product_inputs() -> dict:
         st.caption(f"Average in the data: {limits['mean']:.1%}.")
         limits = NUMERIC["Item_MRP"]
         price = st.number_input(
-            "Item price (MRP, $)",
+            "Item price (MRP, ₹)",
             min_value=round(limits["min"], 2),
             max_value=round(limits["max"], 2),
             step=1.0,
@@ -252,7 +252,7 @@ def _result(values: dict) -> None:
     prediction = st.session_state.get("prediction")
     with st.container(border=True):
         if error:
-            st.error(error.replace("$", "\\$"))
+            st.error(error.replace("₹", "\\₹"))
         if not prediction:
             st.html(
                 """

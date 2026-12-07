@@ -106,7 +106,7 @@ def _preview(kind: str, preview: dict) -> None:
             """
         )
     elif kind == "model" and preview.get("points"):
-        st.caption(str(preview.get("rmse_label") or "Actual vs predicted") + " · actual vs predicted ($)")
+        st.caption(str(preview.get("rmse_label") or "Actual vs predicted") + " · actual vs predicted (₹)")
         st.altair_chart(
             charts.scatter(preview["points"], x="x", y="y", x_title="", y_title="", axes=False),
             use_container_width=True,

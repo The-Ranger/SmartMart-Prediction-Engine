@@ -36,7 +36,7 @@ def _theme(chart: alt.Chart) -> alt.Chart:
 def histogram(bins: list[dict[str, Any]], *, mean: float | None = None, median: float | None = None) -> alt.Chart:
     frame = pd.DataFrame(bins)
     frame["range"] = frame.apply(
-        lambda row: f"${float(row['start']):,.0f}–${float(row['end']):,.0f}: {int(row['count']):,} pairs", axis=1
+        lambda row: f"₹{float(row['start']):,.0f}–₹{float(row['end']):,.0f}: {int(row['count']):,} pairs", axis=1
     )
     x_scale = alt.Scale(domain=[0, X_MAX], nice=False)
     y_scale = alt.Scale(domain=[0, Y_MAX], nice=False)
@@ -46,9 +46,9 @@ def histogram(bins: list[dict[str, Any]], *, mean: float | None = None, median: 
         .encode(
             x=alt.X(
                 "start:Q",
-                title="Sales per item per store, grouped in $500 bands",
+                title="Sales per item per store, grouped in ₹500 bands",
                 scale=x_scale,
-                axis=alt.Axis(format="$,.0f", values=list(range(0, X_MAX + 1, 1000))),
+                axis=alt.Axis(format=",.0f", values=list(range(0, X_MAX + 1, 1000))),
             ),
             x2="end:Q",
             y=alt.Y("count:Q", title="Number of product–store pairs", scale=y_scale),
@@ -61,9 +61,9 @@ def histogram(bins: list[dict[str, Any]], *, mean: float | None = None, median: 
     # mean) is right-aligned to its line so the two labels never collide.
     rules = []
     if median is not None:
-        rules.append({"x": float(median), "label": f"Median ${median:,.0f}", "align": "right", "dx": -5})
+        rules.append({"x": float(median), "label": f"Median ₹{median:,.0f}", "align": "right", "dx": -5})
     if mean is not None:
-        rules.append({"x": float(mean), "label": f"Mean ${mean:,.0f}", "align": "left", "dx": 5})
+        rules.append({"x": float(mean), "label": f"Mean ₹{mean:,.0f}", "align": "left", "dx": 5})
     for rule in rules:
         base = alt.Chart(pd.DataFrame([{**rule, "top": Y_MAX}]))
         layers.append(base.mark_rule(strokeDash=[4, 3], color=RULE).encode(x=alt.X("x:Q", scale=x_scale)))
@@ -110,8 +110,8 @@ def parity(points: list[dict[str, Any]], *, axis_max: float | None = None) -> al
         alt.Chart(frame)
         .mark_circle(color=PRIMARY, opacity=0.4, size=30)
         .encode(
-            x=alt.X("actual:Q", title="Actual sales ($)", scale=alt.Scale(domain=[0, limit]), axis=alt.Axis(format="$,.0f")),
-            y=alt.Y("predicted:Q", title="Predicted sales ($)", scale=alt.Scale(domain=[0, limit]), axis=alt.Axis(format="$,.0f")),
+            x=alt.X("actual:Q", title="Actual sales (₹)", scale=alt.Scale(domain=[0, limit]), axis=alt.Axis(format="$,.0f")),
+            y=alt.Y("predicted:Q", title="Predicted sales (₹)", scale=alt.Scale(domain=[0, limit]), axis=alt.Axis(format="$,.0f")),
             tooltip=[
                 alt.Tooltip("actual:Q", title="Actual sales", format="$,.0f"),
                 alt.Tooltip("predicted:Q", title="Predicted sales", format="$,.0f"),
